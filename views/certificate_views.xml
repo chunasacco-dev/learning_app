@@ -1,0 +1,18 @@
+<odoo>
+ <record id="view_certificate_list" model="ir.ui.view">
+  <field name="name">sacco.learning.certificate.list</field><field name="model">sacco.learning.certificate</field>
+  <field name="arch" type="xml"><tree><field name="name"/><field name="employee_id"/>
+   <field name="course_id"/><field name="issue_date"/><field name="expiry_date"/><field name="state"/></tree></field>
+ </record>
+ <record id="view_certificate_form" model="ir.ui.view">
+  <field name="name">sacco.learning.certificate.form</field><field name="model">sacco.learning.certificate</field>
+  <field name="arch" type="xml"><form><header>
+   <button name="action_issue" type="object" string="Issue" attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+   <button name="action_revoke" type="object" string="Revoke" attrs="{'invisible': [('state', '!=', 'issued')]}"/>
+   <field name="state" widget="statusbar"/></header><sheet><group>
+    <field name="name"/><field name="enrolment_id"/><field name="employee_id" readonly="1"/>
+    <field name="course_id" readonly="1"/><field name="issue_date"/>
+    <field name="expiry_date"/><field name="revoked_reason"/>
+   </group></sheet><chatter/></form></field>
+ </record>
+</odoo>

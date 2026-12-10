@@ -1,0 +1,67 @@
+<odoo>
+    <record id="view_lesson_list" model="ir.ui.view">
+        <field name="name">sacco.learning.lesson.tree</field>
+        <field name="model">sacco.learning.lesson</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="course_id"/>
+                <field name="content_type"/>
+                <field name="duration_minutes"/>
+                <field name="mandatory"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_lesson_form" model="ir.ui.view">
+        <field name="name">sacco.learning.lesson.form</field>
+        <field name="model">sacco.learning.lesson</field>
+        <field name="arch" type="xml">
+            <form string="Lesson">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="course_id"/>
+                        <field name="sequence"/>
+                        <field name="content_type"/>
+                        <field name="duration_minutes"/>
+                        <field name="mandatory"/>
+                        <field name="active"/>
+                    </group>
+                    <notebook>
+                        <page string="Content">
+                            <group attrs="{'invisible': [('content_type', '!=', 'text')]}">
+                                <field name="content_html"/>
+                            </group>
+                            <group attrs="{'invisible': [('content_type', '!=', 'video_external')]}">
+                                <field name="video_url"/>
+                            </group>
+                            <group attrs="{'invisible': [('content_type', '!=', 'video_internal')]}">
+                                <field name="video_file" filename="video_filename"/>
+                                <field name="video_filename" invisible="1"/>
+                            </group>
+                            <group attrs="{'invisible': [('content_type', '!=', 'document')]}">
+                                <field name="resource_file" filename="resource_filename"/>
+                                <field name="resource_filename" invisible="1"/>
+                                <field name="resource_url"/>
+                            </group>
+                            <group attrs="{'invisible': [('content_type', '!=', 'link')]}">
+                                <field name="link_url"/>
+                            </group>
+                        </page>
+                        <page string="Questions">
+                            <field name="question_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="marks"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

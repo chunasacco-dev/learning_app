@@ -1,0 +1,35 @@
+<odoo>
+    <record id="view_progress_tree" model="ir.ui.view">
+        <field name="name">sacco.learning.progress.tree</field>
+        <field name="model">sacco.learning.progress</field>
+        <field name="priority" eval="1"/>
+        <field name="arch" type="xml">
+            <tree string="Lesson Progress" create="0" edit="0" delete="0">
+                <field name="user_id"/>
+                <field name="enrolment_id"/>
+                <field name="lesson_id"/>
+                <field name="is_completed"/>
+                <field name="completed_at"/>
+                <field name="last_viewed_at"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_progress_search" model="ir.ui.view">
+        <field name="name">sacco.learning.progress.search</field>
+        <field name="model">sacco.learning.progress</field>
+        <field name="arch" type="xml">
+            <search string="Search Lesson Progress">
+                <field name="user_id"/>
+                <field name="enrolment_id"/>
+                <field name="lesson_id"/>
+                <filter name="completed" string="Completed" domain="[('is_completed', '=', True)]"/>
+                <filter name="not_completed" string="Not Completed" domain="[('is_completed', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_lesson" string="Lesson" context="{'group_by': 'lesson_id'}"/>
+                    <filter name="group_completed" string="Completion" context="{'group_by': 'is_completed'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

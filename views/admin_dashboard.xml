@@ -1,0 +1,180 @@
+<odoo>
+    <template id="admin_dashboard" name="Learning Operations Dashboard">
+        <t t-call="website.layout">
+            <t t-set="title">Learning Operations</t>
+            <t t-set="no_footer" t-value="True"/>
+            <div id="wrap" class="tw-bg-slate-50 tw-text-slate-900">
+                <div class="tw-flex tw-min-h-screen">
+                    <aside class="tw-hidden tw-w-64 tw-shrink-0 tw-flex-col tw-bg-slate-950 tw-text-white lg:tw-flex">
+                        <div class="tw-flex tw-h-20 tw-items-center tw-gap-3 tw-border-b tw-border-white/10 tw-px-6">
+                            <div class="tw-flex tw-h-10 tw-w-10 tw-items-center tw-justify-center tw-rounded-2xl tw-bg-indigo-500 tw-text-lg tw-font-bold">L</div>
+                            <div>
+                                <div class="tw-text-sm tw-font-bold tw-tracking-wide">SACCO LEARNING</div>
+                                <div class="tw-mt-1 tw-text-xs tw-text-slate-400">Operations workspace</div>
+                            </div>
+                        </div>
+                        <nav class="tw-flex-1 tw-space-y-1 tw-px-3 tw-py-6">
+                            <a href="/learning/admin" class="tw-flex tw-items-center tw-gap-3 tw-rounded-xl tw-bg-indigo-500/20 tw-px-4 tw-py-3 tw-text-sm tw-font-semibold tw-text-white">
+                                <span class="tw-text-indigo-300">◈</span> Command Center
+                            </a>
+                            <div class="tw-px-4 tw-pb-2 tw-pt-7 tw-text-[10px] tw-font-bold tw-uppercase tw-tracking-[0.18em] tw-text-slate-500">Manage learning</div>
+                            <a t-att-href="action_links['courses']" class="tw-flex tw-items-center tw-gap-3 tw-rounded-xl tw-px-4 tw-py-3 tw-text-sm tw-text-slate-300 hover:tw-bg-white/10 hover:tw-text-white"><span>▦</span> Courses &amp; lessons</a>
+                            <a t-att-href="action_links['assignments']" class="tw-flex tw-items-center tw-gap-3 tw-rounded-xl tw-px-4 tw-py-3 tw-text-sm tw-text-slate-300 hover:tw-bg-white/10 hover:tw-text-white"><span>↗</span> Assign training</a>
+                            <a t-att-href="action_links['enrolments']" class="tw-flex tw-items-center tw-gap-3 tw-rounded-xl tw-px-4 tw-py-3 tw-text-sm tw-text-slate-300 hover:tw-bg-white/10 hover:tw-text-white"><span>◎</span> Learners &amp; enrolments</a>
+                            <div class="tw-px-4 tw-pb-2 tw-pt-7 tw-text-[10px] tw-font-bold tw-uppercase tw-tracking-[0.18em] tw-text-slate-500">Assess &amp; recognize</div>
+                            <a t-att-href="action_links['assessments']" class="tw-flex tw-items-center tw-gap-3 tw-rounded-xl tw-px-4 tw-py-3 tw-text-sm tw-text-slate-300 hover:tw-bg-white/10 hover:tw-text-white"><span>✳</span> Assessments</a>
+                            <a t-att-href="action_links['questions']" class="tw-flex tw-items-center tw-gap-3 tw-rounded-xl tw-px-4 tw-py-3 tw-text-sm tw-text-slate-300 hover:tw-bg-white/10 hover:tw-text-white"><span>☷</span> Question bank</a>
+                            <a t-att-href="action_links['attempts']" class="tw-flex tw-items-center tw-gap-3 tw-rounded-xl tw-px-4 tw-py-3 tw-text-sm tw-text-slate-300 hover:tw-bg-white/10 hover:tw-text-white"><span>✓</span> Attempts &amp; results</a>
+                            <a t-att-href="action_links['certificates']" class="tw-flex tw-items-center tw-gap-3 tw-rounded-xl tw-px-4 tw-py-3 tw-text-sm tw-text-slate-300 hover:tw-bg-white/10 hover:tw-text-white"><span>✧</span> Certificates</a>
+                            <a t-att-href="action_links['reports']" class="tw-flex tw-items-center tw-gap-3 tw-rounded-xl tw-px-4 tw-py-3 tw-text-sm tw-text-slate-300 hover:tw-bg-white/10 hover:tw-text-white"><span>▤</span> Reports &amp; insights</a>
+                        </nav>
+                        <div class="tw-m-4 tw-rounded-2xl tw-bg-white/5 tw-p-4">
+                            <div class="tw-text-xs tw-font-semibold tw-text-white">Role access</div>
+                            <div class="tw-mt-1 tw-text-xs tw-leading-5 tw-text-slate-400">
+                                <t t-if="is_officer">Organization-wide Learning Officer</t>
+                                <t t-else="">Department-scoped Learning Manager</t>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <main class="tw-min-w-0 tw-flex-1">
+                        <header class="tw-sticky tw-top-0 tw-z-20 tw-border-b tw-border-slate-200 tw-bg-white/95 tw-backdrop-blur">
+                            <div class="tw-flex tw-h-16 tw-items-center tw-justify-between tw-px-5 sm:tw-px-8">
+                                <div class="tw-flex tw-items-center tw-gap-3">
+                                    <div class="tw-flex tw-h-9 tw-w-9 tw-items-center tw-justify-center tw-rounded-xl tw-bg-indigo-600 tw-font-bold tw-text-white lg:tw-hidden">L</div>
+                                    <div>
+                                        <div class="tw-text-xs tw-text-slate-500">Learning / <span class="tw-text-slate-800">Command Center</span></div>
+                                    </div>
+                                </div>
+                                <div class="tw-flex tw-items-center tw-gap-3">
+                                    <a href="/my/learning" class="tw-hidden tw-rounded-xl tw-px-3 tw-py-2 tw-text-xs tw-font-semibold tw-text-slate-600 hover:tw-bg-slate-100 sm:tw-inline-flex">Learner portal</a>
+                                    <div class="tw-flex tw-items-center tw-gap-2 tw-rounded-full tw-border tw-border-slate-200 tw-py-1 tw-pl-1 tw-pr-3">
+                                        <div class="tw-flex tw-h-8 tw-w-8 tw-items-center tw-justify-center tw-rounded-full tw-bg-indigo-100 tw-text-xs tw-font-bold tw-text-indigo-700"><t t-esc="(admin_user.name or 'A')[:1].upper()"/></div>
+                                        <span class="tw-max-w-36 tw-truncate tw-text-xs tw-font-semibold tw-text-slate-700"><t t-esc="admin_user.name"/></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <nav class="tw-flex tw-gap-2 tw-overflow-x-auto tw-border-t tw-border-slate-100 tw-px-5 tw-py-2 lg:tw-hidden">
+                                <a t-att-href="action_links['courses']" class="tw-whitespace-nowrap tw-rounded-lg tw-bg-slate-100 tw-px-3 tw-py-2 tw-text-xs tw-font-medium">Courses</a>
+                                <a t-att-href="action_links['assignments']" class="tw-whitespace-nowrap tw-rounded-lg tw-bg-slate-100 tw-px-3 tw-py-2 tw-text-xs tw-font-medium">Assignments</a>
+                                <a t-att-href="action_links['enrolments']" class="tw-whitespace-nowrap tw-rounded-lg tw-bg-slate-100 tw-px-3 tw-py-2 tw-text-xs tw-font-medium">Learners</a>
+                                <a t-att-href="action_links['assessments']" class="tw-whitespace-nowrap tw-rounded-lg tw-bg-slate-100 tw-px-3 tw-py-2 tw-text-xs tw-font-medium">Assessments</a>
+                                <a t-att-href="action_links['reports']" class="tw-whitespace-nowrap tw-rounded-lg tw-bg-slate-100 tw-px-3 tw-py-2 tw-text-xs tw-font-medium">Reports</a>
+                            </nav>
+                        </header>
+
+                        <div class="tw-mx-auto tw-max-w-7xl tw-space-y-7 tw-p-5 sm:tw-p-8">
+                            <section class="tw-relative tw-overflow-hidden tw-rounded-[28px] tw-bg-gradient-to-br tw-from-indigo-700 tw-via-indigo-600 tw-to-violet-600 tw-p-7 tw-text-white tw-shadow-xl sm:tw-p-10">
+                                <div class="tw-absolute -tw-right-14 -tw-top-24 tw-h-72 tw-w-72 tw-rounded-full tw-bg-white/10"></div>
+                                <div class="tw-absolute tw-bottom-[-100px] tw-right-40 tw-h-56 tw-w-56 tw-rounded-full tw-border-[28px] tw-border-white/10"></div>
+                                <div class="tw-relative tw-grid tw-items-center tw-gap-8 lg:tw-grid-cols-[1fr_auto]">
+                                    <div>
+                                        <div class="tw-mb-4 tw-inline-flex tw-items-center tw-gap-2 tw-rounded-full tw-border tw-border-white/20 tw-bg-white/10 tw-px-3 tw-py-1.5 tw-text-[11px] tw-font-semibold tw-uppercase tw-tracking-wider"><span class="tw-h-2 tw-w-2 tw-rounded-full tw-bg-emerald-300"></span> Learning operations</div>
+                                        <h1 class="tw-max-w-2xl tw-text-3xl tw-font-bold tw-leading-tight sm:tw-text-4xl">Build skills across your organization.</h1>
+                                        <p class="tw-mt-3 tw-max-w-xl tw-text-sm tw-leading-6 tw-text-indigo-100">Create engaging courses, assign the right training, and follow progress from one calm, clear workspace.</p>
+                                        <div class="tw-mt-7 tw-flex tw-flex-wrap tw-gap-3">
+                                            <a t-att-href="action_links['courses']" class="tw-inline-flex tw-items-center tw-gap-2 tw-rounded-xl tw-bg-white tw-px-5 tw-py-3 tw-text-sm tw-font-bold tw-text-indigo-700 tw-shadow-lg hover:tw-bg-indigo-50">＋ Create a course <span>→</span></a>
+                                            <a t-att-href="action_links['assignments']" class="tw-inline-flex tw-items-center tw-gap-2 tw-rounded-xl tw-border tw-border-white/30 tw-bg-white/10 tw-px-5 tw-py-3 tw-text-sm tw-font-semibold tw-text-white hover:tw-bg-white/20">↗ Assign training</a>
+                                        </div>
+                                    </div>
+                                    <div class="tw-hidden tw-h-44 tw-w-52 tw-items-center tw-justify-center lg:tw-flex">
+                                        <div class="tw-relative tw-flex tw-h-36 tw-w-36 tw-items-center tw-justify-center tw-rounded-[32px] tw-border tw-border-white/20 tw-bg-white/10 tw-shadow-2xl tw-backdrop-blur">
+                                            <div class="tw-absolute tw-right-[-18px] tw-top-5 tw-rounded-xl tw-bg-emerald-300 tw-px-3 tw-py-2 tw-text-xs tw-font-bold tw-text-emerald-950">+ skills</div>
+                                            <div class="tw-space-y-2">
+                                                <div class="tw-h-2 tw-w-16 tw-rounded-full tw-bg-white/80"></div>
+                                                <div class="tw-h-2 tw-w-24 tw-rounded-full tw-bg-white/50"></div>
+                                                <div class="tw-mt-4 tw-flex tw-gap-2"><span class="tw-h-8 tw-w-8 tw-rounded-xl tw-bg-amber-300"></span><span class="tw-h-8 tw-w-8 tw-rounded-xl tw-bg-emerald-300"></span><span class="tw-h-8 tw-w-8 tw-rounded-xl tw-bg-sky-300"></span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="tw-grid tw-gap-4 sm:tw-grid-cols-2 xl:tw-grid-cols-4">
+                                <a t-att-href="action_links['courses']" class="tw-group tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-p-5 tw-shadow-sm tw-transition hover:-tw-translate-y-1 hover:tw-shadow-lg">
+                                    <div class="tw-flex tw-items-start tw-justify-between"><span class="tw-flex tw-h-11 tw-w-11 tw-items-center tw-justify-center tw-rounded-2xl tw-bg-indigo-50 tw-text-lg tw-text-indigo-600">▦</span><span class="tw-rounded-full tw-bg-emerald-50 tw-px-2.5 tw-py-1 tw-text-[10px] tw-font-bold tw-text-emerald-700"><t t-esc="active_course_count"/> live</span></div>
+                                    <div class="tw-mt-5 tw-text-3xl tw-font-bold tw-tracking-tight"><t t-esc="course_count"/></div><div class="tw-mt-1 tw-text-xs tw-font-medium tw-text-slate-500">Courses in library</div>
+                                </a>
+                                <a t-att-href="action_links['enrolments']" class="tw-group tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-p-5 tw-shadow-sm tw-transition hover:-tw-translate-y-1 hover:tw-shadow-lg">
+                                    <div class="tw-flex tw-items-start tw-justify-between"><span class="tw-flex tw-h-11 tw-w-11 tw-items-center tw-justify-center tw-rounded-2xl tw-bg-sky-50 tw-text-lg tw-text-sky-600">◎</span><span class="tw-rounded-full tw-bg-sky-50 tw-px-2.5 tw-py-1 tw-text-[10px] tw-font-bold tw-text-sky-700"><t t-esc="completed_count"/> complete</span></div>
+                                    <div class="tw-mt-5 tw-text-3xl tw-font-bold tw-tracking-tight"><t t-esc="enrolment_count"/></div><div class="tw-mt-1 tw-text-xs tw-font-medium tw-text-slate-500">Learner enrolments</div>
+                                </a>
+                                <a t-att-href="action_links['reports']" class="tw-group tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-p-5 tw-shadow-sm tw-transition hover:-tw-translate-y-1 hover:tw-shadow-lg">
+                                    <div class="tw-flex tw-items-start tw-justify-between"><span class="tw-flex tw-h-11 tw-w-11 tw-items-center tw-justify-center tw-rounded-2xl tw-bg-violet-50 tw-text-lg tw-text-violet-600">◔</span><span class="tw-rounded-full tw-bg-violet-50 tw-px-2.5 tw-py-1 tw-text-[10px] tw-font-bold tw-text-violet-700">organization</span></div>
+                                    <div class="tw-mt-5 tw-text-3xl tw-font-bold tw-tracking-tight"><t t-esc="average_progress"/>%</div><div class="tw-mt-1 tw-text-xs tw-font-medium tw-text-slate-500">Average completion</div>
+                                </a>
+                                <a t-att-href="action_links['assignments']" class="tw-group tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-p-5 tw-shadow-sm tw-transition hover:-tw-translate-y-1 hover:tw-shadow-lg">
+                                    <div class="tw-flex tw-items-start tw-justify-between"><span class="tw-flex tw-h-11 tw-w-11 tw-items-center tw-justify-center tw-rounded-2xl tw-bg-amber-50 tw-text-lg tw-text-amber-600">◷</span><span t-attf-class="tw-rounded-full tw-px-2.5 tw-py-1 tw-text-[10px] tw-font-bold #{'tw-bg-rose-50 tw-text-rose-700' if overdue_count else 'tw-bg-emerald-50 tw-text-emerald-700'}"><t t-esc="overdue_count"/> overdue</span></div>
+                                    <div class="tw-mt-5 tw-text-3xl tw-font-bold tw-tracking-tight"><t t-esc="assignment_count"/></div><div class="tw-mt-1 tw-text-xs tw-font-medium tw-text-slate-500">Training assignments</div>
+                                </a>
+                            </section>
+
+                            <section class="tw-grid tw-gap-6 xl:tw-grid-cols-[1.45fr_0.85fr]">
+                                <div class="tw-space-y-6">
+                                    <div class="tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-p-6 tw-shadow-sm">
+                                        <div class="tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-3">
+                                            <div><h2 class="tw-text-base tw-font-bold">Learning across departments</h2><p class="tw-mt-1 tw-text-xs tw-text-slate-500">A quick view of the teams in your access scope.</p></div>
+                                            <a t-att-href="action_links['reports']" class="tw-text-xs tw-font-semibold tw-text-indigo-600 hover:tw-text-indigo-800">View report →</a>
+                                        </div>
+                                        <div t-if="departments" class="tw-mt-6 tw-space-y-5">
+                                            <div t-foreach="departments" t-as="department">
+                                                <div class="tw-mb-2 tw-flex tw-items-center tw-justify-between tw-gap-4"><div class="tw-min-w-0"><div class="tw-truncate tw-text-xs tw-font-semibold tw-text-slate-700"><t t-esc="department['name']"/></div><div class="tw-mt-0.5 tw-text-[10px] tw-text-slate-400"><t t-esc="department['count']"/> enrolments</div></div><div class="tw-shrink-0 tw-text-xs tw-font-bold tw-text-slate-700"><t t-esc="int(department['progress'])"/>%</div></div>
+                                                <div class="tw-h-2 tw-overflow-hidden tw-rounded-full tw-bg-slate-100"><div class="tw-h-full tw-rounded-full tw-bg-gradient-to-r tw-from-indigo-500 tw-to-violet-500" t-att-style="'width: ' + str(int(department['progress'])) + '%'"/></div>
+                                            </div>
+                                        </div>
+                                        <div t-else="" class="tw-mt-6 tw-rounded-xl tw-bg-slate-50 tw-p-5 tw-text-center tw-text-xs tw-text-slate-500">Department activity will appear as learners are enrolled.</div>
+                                    </div>
+
+                                    <div class="tw-overflow-hidden tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-shadow-sm">
+                                        <div class="tw-flex tw-items-center tw-justify-between tw-px-6 tw-py-5"><div><h2 class="tw-text-base tw-font-bold">Course Studio</h2><p class="tw-mt-1 tw-text-xs tw-text-slate-500">Recently updated learning content</p></div><a t-att-href="action_links['courses']" class="tw-rounded-lg tw-bg-indigo-50 tw-px-3 tw-py-2 tw-text-xs tw-font-bold tw-text-indigo-700 hover:tw-bg-indigo-100">Open library →</a></div>
+                                        <div t-if="recent_courses" class="tw-divide-y tw-divide-slate-100">
+                                            <div t-foreach="recent_courses" t-as="course" class="tw-flex tw-items-center tw-gap-4 tw-px-6 tw-py-4">
+                                                <div class="tw-flex tw-h-11 tw-w-11 tw-shrink-0 tw-items-center tw-justify-center tw-rounded-xl tw-bg-indigo-50 tw-text-lg tw-font-bold tw-text-indigo-600">▦</div>
+                                                <div class="tw-min-w-0 tw-flex-1"><div class="tw-truncate tw-text-sm tw-font-semibold"><t t-esc="course.name"/></div><div class="tw-mt-1 tw-text-[11px] tw-text-slate-500"><t t-esc="course.code"/> <span class="tw-mx-1">·</span> <t t-esc="course.lesson_count"/> lessons <span class="tw-mx-1">·</span> <t t-esc="course.enrolment_count"/> learners</div></div>
+                                                <span t-attf-class="tw-rounded-full tw-px-2.5 tw-py-1 tw-text-[10px] tw-font-bold #{'tw-bg-emerald-50 tw-text-emerald-700' if course.state == 'published' else 'tw-bg-slate-100 tw-text-slate-600'}"><t t-esc="course.state"/></span>
+                                            </div>
+                                        </div>
+                                        <div t-else="" class="tw-px-6 tw-py-8 tw-text-center tw-text-xs tw-text-slate-500">Your course studio is ready. Create a course to get started.</div>
+                                    </div>
+                                </div>
+
+                                <div class="tw-space-y-6">
+                                    <div class="tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-p-6 tw-shadow-sm">
+                                        <div class="tw-flex tw-items-center tw-justify-between"><div><h2 class="tw-text-base tw-font-bold">Quick actions</h2><p class="tw-mt-1 tw-text-xs tw-text-slate-500">Move your learning programs forward.</p></div><span class="tw-flex tw-h-9 tw-w-9 tw-items-center tw-justify-center tw-rounded-xl tw-bg-indigo-50 tw-text-indigo-600">✦</span></div>
+                                        <div class="tw-mt-5 tw-space-y-2">
+                                            <a t-att-href="action_links['courses']" class="tw-flex tw-items-center tw-gap-3 tw-rounded-xl tw-border tw-border-slate-100 tw-p-3 hover:tw-border-indigo-200 hover:tw-bg-indigo-50/60"><span class="tw-flex tw-h-9 tw-w-9 tw-items-center tw-justify-center tw-rounded-lg tw-bg-indigo-100 tw-font-bold tw-text-indigo-700">＋</span><span class="tw-flex-1"><span class="tw-block tw-text-xs tw-font-bold">Create a course</span><span class="tw-mt-1 tw-block tw-text-[10px] tw-text-slate-500">Add lessons and learning objectives</span></span><span class="tw-text-slate-400">→</span></a>
+                                            <a t-att-href="action_links['assignments']" class="tw-flex tw-items-center tw-gap-3 tw-rounded-xl tw-border tw-border-slate-100 tw-p-3 hover:tw-border-sky-200 hover:tw-bg-sky-50/60"><span class="tw-flex tw-h-9 tw-w-9 tw-items-center tw-justify-center tw-rounded-lg tw-bg-sky-100 tw-font-bold tw-text-sky-700">↗</span><span class="tw-flex-1"><span class="tw-block tw-text-xs tw-font-bold">Assign training</span><span class="tw-mt-1 tw-block tw-text-[10px] tw-text-slate-500">Target a person or department</span></span><span class="tw-text-slate-400">→</span></a>
+                                            <a t-att-href="action_links['assessments']" class="tw-flex tw-items-center tw-gap-3 tw-rounded-xl tw-border tw-border-slate-100 tw-p-3 hover:tw-border-violet-200 hover:tw-bg-violet-50/60"><span class="tw-flex tw-h-9 tw-w-9 tw-items-center tw-justify-center tw-rounded-lg tw-bg-violet-100 tw-font-bold tw-text-violet-700">✳</span><span class="tw-flex-1"><span class="tw-block tw-text-xs tw-font-bold">Build an assessment</span><span class="tw-mt-1 tw-block tw-text-[10px] tw-text-slate-500">Create questions and set a pass mark</span></span><span class="tw-text-slate-400">→</span></a>
+                                            <a t-att-href="action_links['certificates']" class="tw-flex tw-items-center tw-gap-3 tw-rounded-xl tw-border tw-border-slate-100 tw-p-3 hover:tw-border-amber-200 hover:tw-bg-amber-50/60"><span class="tw-flex tw-h-9 tw-w-9 tw-items-center tw-justify-center tw-rounded-lg tw-bg-amber-100 tw-font-bold tw-text-amber-700">✧</span><span class="tw-flex-1"><span class="tw-block tw-text-xs tw-font-bold">Manage certificates</span><span class="tw-mt-1 tw-block tw-text-[10px] tw-text-slate-500">Issue and review completions</span></span><span class="tw-text-slate-400">→</span></a>
+                                        </div>
+                                    </div>
+
+                                    <div class="tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-p-6 tw-shadow-sm">
+                                        <div class="tw-flex tw-items-center tw-justify-between"><div><h2 class="tw-text-base tw-font-bold">Operations snapshot</h2><p class="tw-mt-1 tw-text-xs tw-text-slate-500">Program activity in your access scope</p></div></div>
+                                        <div class="tw-mt-5 tw-grid tw-grid-cols-2 tw-gap-3">
+                                            <a t-att-href="action_links['assessments']" class="tw-rounded-xl tw-bg-violet-50 tw-p-4"><div class="tw-text-2xl tw-font-bold tw-text-violet-700"><t t-esc="assessment_count"/></div><div class="tw-mt-1 tw-text-[10px] tw-font-semibold tw-text-violet-700">Assessments</div></a>
+                                            <a t-att-href="action_links['attempts']" class="tw-rounded-xl tw-bg-sky-50 tw-p-4"><div class="tw-text-2xl tw-font-bold tw-text-sky-700"><t t-esc="attempt_count"/></div><div class="tw-mt-1 tw-text-[10px] tw-font-semibold tw-text-sky-700">Attempts</div></a>
+                                            <a t-att-href="action_links['certificates']" class="tw-rounded-xl tw-bg-amber-50 tw-p-4"><div class="tw-text-2xl tw-font-bold tw-text-amber-700"><t t-esc="certificate_count"/></div><div class="tw-mt-1 tw-text-[10px] tw-font-semibold tw-text-amber-700">Certificates</div></a>
+                                            <a t-att-href="action_links['assignments']" class="tw-rounded-xl tw-bg-rose-50 tw-p-4"><div class="tw-text-2xl tw-font-bold tw-text-rose-700"><t t-esc="overdue_count"/></div><div class="tw-mt-1 tw-text-[10px] tw-font-semibold tw-text-rose-700">Past deadline</div></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="tw-overflow-hidden tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-shadow-sm">
+                                <div class="tw-flex tw-items-center tw-justify-between tw-px-6 tw-py-5"><div><h2 class="tw-text-base tw-font-bold">Recent assignments</h2><p class="tw-mt-1 tw-text-xs tw-text-slate-500">Track training that has been assigned</p></div><a t-att-href="action_links['assignments']" class="tw-text-xs tw-font-semibold tw-text-indigo-600">Manage assignments →</a></div>
+                                <div t-if="recent_assignments" class="tw-overflow-x-auto">
+                                    <table class="tw-w-full tw-min-w-[640px] tw-text-left">
+                                        <thead class="tw-bg-slate-50 tw-text-[10px] tw-uppercase tw-tracking-wider tw-text-slate-500"><tr><th class="tw-px-6 tw-py-3 tw-font-semibold">Course</th><th class="tw-px-6 tw-py-3 tw-font-semibold">Assigned to</th><th class="tw-px-6 tw-py-3 tw-font-semibold">Deadline</th><th class="tw-px-6 tw-py-3 tw-font-semibold">Status</th></tr></thead>
+                                        <tbody class="tw-divide-y tw-divide-slate-100"><tr t-foreach="recent_assignments" t-as="assignment" class="tw-text-xs"><td class="tw-px-6 tw-py-4 tw-font-semibold"><t t-esc="assignment.course_id.display_name"/></td><td class="tw-px-6 tw-py-4 tw-text-slate-600"><t t-if="assignment.employee_id" t-esc="assignment.employee_id.name"/><t t-elif="assignment.department_id" t-esc="assignment.department_id.display_name"/><t t-else="">—</t></td><td class="tw-px-6 tw-py-4 tw-text-slate-600"><t t-esc="assignment.deadline or 'No deadline'"/></td><td class="tw-px-6 tw-py-4"><span class="tw-rounded-full tw-bg-indigo-50 tw-px-2.5 tw-py-1 tw-text-[10px] tw-font-bold tw-text-indigo-700"><t t-esc="assignment.state"/></span></td></tr></tbody>
+                                    </table>
+                                </div>
+                                <div t-else="" class="tw-px-6 tw-py-8 tw-text-center tw-text-xs tw-text-slate-500">No training assignments yet. Use Assign Training to launch your first program.</div>
+                            </section>
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

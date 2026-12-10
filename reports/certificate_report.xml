@@ -1,0 +1,22 @@
+<odoo>
+ <record id="action_report_learning_certificate" model="ir.actions.report">
+  <field name="name">Learning Certificate</field>
+  <field name="model">sacco.learning.certificate</field>
+  <field name="report_type">qweb-pdf</field>
+  <field name="report_name">learning_app.report_learning_certificate</field>
+  <field name="report_file">learning_app.report_learning_certificate</field>
+  <field name="binding_model_id" ref="model_sacco_learning_certificate"/>
+ </record>
+ <template id="report_learning_certificate">
+  <t t-call="web.html_container"><t t-foreach="docs" t-as="o">
+   <t t-call="web.external_layout"><div class="page text-center">
+    <h1>Certificate of Completion</h1><p>This certifies that</p>
+    <h2 t-esc="o.employee_id.name"/><p>completed</p>
+    <h2 t-esc="o.course_id.name"/>
+    <p>Certificate: <span t-esc="o.name"/></p>
+    <p>Issue date: <span t-esc="o.issue_date"/></p>
+   </div></t>
+  </t></t>
+ </template>
+</odoo>
+

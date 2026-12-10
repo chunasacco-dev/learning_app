@@ -1,0 +1,11 @@
+<odoo>
+    <template id="assets_frontend"
+              inherit_id="web.assets_frontend"
+              name="SACCO Learning Portal Assets">
+        <xpath expr="." position="inside">
+            <link rel="stylesheet"
+                  type="text/css"
+                  href="/learning_app/static/src/css/portal.css"/>
+        </xpath>
+    </template>
+</odoo>

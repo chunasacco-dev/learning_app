@@ -1,0 +1,126 @@
+<!-- <odoo>
+ <record id="view_assignment_list" model="ir.ui.view">
+  <field name="name">sacco.learning.assignment.list</field><field name="model">sacco.learning.assignment</field>
+  <field name="arch" type="xml"><tree>
+   <field name="course_id"/><field name="employee_id"/><field name="department_id"/>
+   <field name="assigned_date"/><field name="deadline"/><field name="mandatory"/><field name="state"/>
+  </tree></field>
+ </record>
+ <record id="view_assignment_form" model="ir.ui.view">
+  <field name="name">sacco.learning.assignment.form</field><field name="model">sacco.learning.assignment</field>
+  <field name="arch" type="xml"><form><header>
+   <button name="action_start" type="object" string="Start" attrs="{'invisible': [('state', '!=', 'assigned')]}"/>
+   <button name="action_mark_done" type="object" string="Complete" attrs="{'invisible': [('state', '!=', 'in_progress')]}"/>
+   <button name="action_cancel" type="object" string="Cancel" attrs="{'invisible': [('state', 'in', ['completed', 'cancelled'])]}"/>
+   <button name="action_create_enrolments" type="object" string="Create Enrolments"
+          class="oe_highlight" groups="learning_app.group_learning_officer,learning_app.group_learning_manager"/>
+  <field name="state" widget="statusbar"/>
+  </header><sheet><group><field name="course_id"/><field name="employee_id"/>
+   <field name="department_id"/><field name="assigned_by_id"/><field name="assigned_date"/>
+   <field name="deadline"/><field name="mandatory"/><field name="notes"/></group>
+   <notebook><page string="Enrolments"><field name="enrolment_ids" readonly="1">
+    <tree><field name="user_id"/><field name="employee_id"/><field name="state"/><field name="progress_percent"/></tree>
+   </field></page></notebook>
+  </sheet><chatter/></form></field>
+ </record>
+</odoo> -->
+
+
+<odoo>
+
+<record id="view_assignment_tree" model="ir.ui.view">
+    <field name="name">sacco.learning.assignment.tree</field>
+    <field name="model">sacco.learning.assignment</field>
+    <field name="priority" eval="1"/>
+    <field name="arch" type="xml">
+        <tree string="Assignments">
+            <field name="course_id"/>
+            <field name="employee_id"/>
+            <field name="department_id"/>
+            <field name="assigned_by_id" optional="hide"/>
+            <field name="assigned_date"/>
+            <field name="deadline"/>
+            <field name="mandatory"/>
+            <field name="state"/>
+            <field name="notes" optional="show"/>
+        </tree>
+    </field>
+</record>
+
+<record id="view_assignment_form" model="ir.ui.view">
+    <field name="name">sacco.learning.assignment.form</field>
+    <field name="model">sacco.learning.assignment</field>
+    <field name="arch" type="xml">
+        <form>
+            <header>
+                <button name="action_start"
+                        type="object"
+                        string="Start"
+                        attrs="{'invisible': [('state', '!=', 'assigned')]}"/>
+
+                <button name="action_mark_done"
+                        type="object"
+                        string="Complete"
+                        attrs="{'invisible': [('state', '!=', 'in_progress')]}"/>
+
+                <button name="action_cancel"
+                        type="object"
+                        string="Cancel"
+                        attrs="{'invisible': [('state', 'in', ['completed', 'cancelled'])]}"/>
+
+                <button name="action_create_enrolments"
+                        type="object"
+                        string="Generate Enrolments"
+                        class="oe_highlight"
+                        groups="learning_app.group_learning_officer,learning_app.group_learning_manager"/>
+
+                <field name="state" widget="statusbar"/>
+            </header>
+
+            <sheet>
+                <group>
+                    <group string="Training Details">
+                        <field name="course_id"/>
+                        <field name="assigned_by_id"/>
+                        <field name="assigned_date"/>
+                        <field name="deadline"/>
+                        <field name="mandatory"/>
+                    </group>
+
+                    <group string="Assignment Target">
+                        <field name="employee_id"
+                               options="{'no_create': True}"
+                               help="Select one employee for an individual assignment."/>
+
+                        <field name="department_id"
+                               options="{'no_create': True}"
+                               help="Select one department to assign training to its employees."/>
+                    </group>
+                </group>
+
+                <group string="Additional Instructions">
+                    <field name="notes" nolabel="1"/>
+                </group>
+
+                <notebook>
+                    <page string="Generated Enrolments">
+                       <div class="text-muted"> These records are generated automatically when you click
+    Generate Enrolments. They show the individual employees registered for this assignment. </div>
+                        <field name="enrolment_ids" readonly="1">
+                            <tree create="0" edit="0" delete="0">
+                                <field name="user_id"/>
+                                <field name="employee_id"/>
+                                <field name="state"/>
+                                <field name="progress_percent"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </sheet>
+
+            <chatter/>
+        </form>
+    </field>
+</record>
+
+</odoo>

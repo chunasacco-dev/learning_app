@@ -1,0 +1,20 @@
+<odoo>
+ <record id="category_sacco_learning" model="ir.module.category">
+  <field name="name">SACCO Learning</field><field name="sequence">35</field>
+ </record>
+ <record id="group_learning_user" model="res.groups">
+  <field name="name">Learning User</field>
+  <field name="category_id" ref="category_sacco_learning"/>
+  <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+ </record>
+ <record id="group_learning_officer" model="res.groups">
+  <field name="name">Learning Officer</field>
+  <field name="category_id" ref="category_sacco_learning"/>
+  <field name="implied_ids" eval="[(4, ref('group_learning_user'))]"/>
+ </record>
+ <record id="group_learning_manager" model="res.groups">
+  <field name="name">Department Learning Manager</field>
+  <field name="category_id" ref="category_sacco_learning"/>
+  <field name="implied_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+ </record>
+</odoo>

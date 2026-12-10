@@ -1,0 +1,228 @@
+<odoo>
+ <record id="rule_enrolment_own" model="ir.rule">
+  <field name="name">Learners: own enrolments</field>
+  <field name="model_id" ref="model_sacco_learning_enrolment"/>
+  <field name="groups" eval="[(4, ref('group_learning_user'))]"/>
+  <field name="domain_force">[('user_id', '=', user.id)]</field>
+ </record>
+ <record id="rule_progress_own" model="ir.rule">
+  <field name="name">Learners: own progress</field>
+  <field name="model_id" ref="model_sacco_learning_progress"/>
+  <field name="groups" eval="[(4, ref('group_learning_user'))]"/>
+  <field name="domain_force">[('user_id', '=', user.id)]</field>
+ </record>
+ <record id="rule_attempt_own" model="ir.rule">
+  <field name="name">Learners: own attempts</field>
+  <field name="model_id" ref="model_sacco_learning_attempt"/>
+  <field name="groups" eval="[(4, ref('group_learning_user'))]"/>
+  <field name="domain_force">[('user_id', '=', user.id)]</field>
+ </record>
+ <record id="rule_certificate_own" model="ir.rule">
+  <field name="name">Learners: own certificates</field>
+  <field name="model_id" ref="model_sacco_learning_certificate"/>
+  <field name="groups" eval="[(4, ref('group_learning_user'))]"/>
+  <field name="domain_force">[('user_id', '=', user.id)]</field>
+ </record>
+
+ <record id="rule_assignment_own" model="ir.rule">
+  <field name="name">Learners: assignments assigned to them</field>
+  <field name="model_id" ref="model_sacco_learning_assignment"/>
+  <field name="groups" eval="[(4, ref('group_learning_user'))]"/>
+  <field name="domain_force">[('assigned_user_id', '=', user.id)]</field>
+ </record>
+ <record id="rule_answer_own" model="ir.rule">
+  <field name="name">Learners: own assessment answers</field>
+  <field name="model_id" ref="model_sacco_learning_answer"/>
+  <field name="groups" eval="[(4, ref('group_learning_user'))]"/>
+  <field name="domain_force">[('user_id', '=', user.id)]</field>
+ </record>
+
+ <record id="rule_enrolment_officer_all" model="ir.rule">
+  <field name="name">Learning Officers: all enrolment records</field>
+  <field name="model_id" ref="model_sacco_learning_enrolment"/>
+  <field name="groups" eval="[(4, ref('group_learning_officer'))]"/>
+  <field name="domain_force">[(1, '=', 1)]</field>
+ </record>
+
+ <record id="rule_progress_officer_all" model="ir.rule">
+  <field name="name">Learning Officers: all progress records</field>
+  <field name="model_id" ref="model_sacco_learning_progress"/>
+  <field name="groups" eval="[(4, ref('group_learning_officer'))]"/>
+  <field name="domain_force">[(1, '=', 1)]</field>
+ </record>
+
+ <record id="rule_attempt_officer_all" model="ir.rule">
+  <field name="name">Learning Officers: all attempt records</field>
+  <field name="model_id" ref="model_sacco_learning_attempt"/>
+  <field name="groups" eval="[(4, ref('group_learning_officer'))]"/>
+  <field name="domain_force">[(1, '=', 1)]</field>
+ </record>
+
+ <record id="rule_certificate_officer_all" model="ir.rule">
+  <field name="name">Learning Officers: all certificate records</field>
+  <field name="model_id" ref="model_sacco_learning_certificate"/>
+  <field name="groups" eval="[(4, ref('group_learning_officer'))]"/>
+  <field name="domain_force">[(1, '=', 1)]</field>
+ </record>
+
+ <record id="rule_assignment_officer_all" model="ir.rule">
+  <field name="name">Learning Officers: all assignment records</field>
+  <field name="model_id" ref="model_sacco_learning_assignment"/>
+  <field name="groups" eval="[(4, ref('group_learning_officer'))]"/>
+  <field name="domain_force">[(1, '=', 1)]</field>
+ </record>
+
+ <record id="rule_answer_officer_all" model="ir.rule">
+  <field name="name">Learning Officers: all answer records</field>
+  <field name="model_id" ref="model_sacco_learning_answer"/>
+  <field name="groups" eval="[(4, ref('group_learning_officer'))]"/>
+  <field name="domain_force">[(1, '=', 1)]</field>
+ </record>
+
+ <record id="rule_course_published" model="ir.rule">
+  <field name="name">Learners: published courses only</field>
+  <field name="model_id" ref="model_sacco_learning_course"/>
+  <field name="groups" eval="[(4, ref('group_learning_user'))]"/>
+  <field name="domain_force">[('state', '=', 'published'), ('active', '=', True)]</field>
+ </record>
+ <record id="rule_lesson_published" model="ir.rule">
+  <field name="name">Learners: active lessons in published courses</field>
+  <field name="model_id" ref="model_sacco_learning_lesson"/>
+  <field name="groups" eval="[(4, ref('group_learning_user'))]"/>
+  <field name="domain_force">[('active', '=', True), ('course_id.state', '=', 'published')]</field>
+ </record>
+ <record id="rule_assessment_active" model="ir.rule">
+  <field name="name">Learners: active assessments in published courses</field>
+  <field name="model_id" ref="model_sacco_learning_assessment"/>
+  <field name="groups" eval="[(4, ref('group_learning_user'))]"/>
+  <field name="domain_force">[('state', '=', 'active'), ('course_id.state', '=', 'published')]</field>
+ </record>
+<record id="rule_question_published" model="ir.rule">
+    <field name="name">Learners: questions in enrolled courses</field>
+    <field name="model_id" ref="model_sacco_learning_question"/>
+    <field name="groups" eval="[(4, ref('group_learning_user'))]"/>
+    <field name="domain_force">
+    [
+        ('lesson_id.active', '=', True),
+        ('lesson_id.course_id.state', '=', 'published'),
+        ('lesson_id.course_id', 'in', user.learning_enrolled_course_ids.ids)
+    ]
+</field>
+</record>
+
+<record id="rule_option_published" model="ir.rule">
+    <field name="name">Learners: options in enrolled courses</field>
+    <field name="model_id" ref="model_sacco_learning_option"/>
+    <field name="groups" eval="[(4, ref('group_learning_user'))]"/>
+    <field name="domain_force">
+        [
+            ('question_id.lesson_id.active', '=', True),
+            ('question_id.lesson_id.course_id.state', '=', 'published'),
+            ('question_id.lesson_id.course_id', 'in', user.learning_enrolled_course_ids.ids)
+        ]
+    </field>
+</record>
+
+ <record id="rule_course_officer_all" model="ir.rule">
+  <field name="name">Learning Officers: all course records</field>
+  <field name="model_id" ref="model_sacco_learning_course"/>
+  <field name="groups" eval="[(4, ref('group_learning_officer'))]"/>
+  <field name="domain_force">[(1, '=', 1)]</field>
+ </record>
+
+ <record id="rule_lesson_officer_all" model="ir.rule">
+  <field name="name">Learning Officers: all lesson records</field>
+  <field name="model_id" ref="model_sacco_learning_lesson"/>
+  <field name="groups" eval="[(4, ref('group_learning_officer'))]"/>
+  <field name="domain_force">[(1, '=', 1)]</field>
+ </record>
+
+ <record id="rule_assessment_officer_all" model="ir.rule">
+  <field name="name">Learning Officers: all assessment records</field>
+  <field name="model_id" ref="model_sacco_learning_assessment"/>
+  <field name="groups" eval="[(4, ref('group_learning_officer'))]"/>
+  <field name="domain_force">[(1, '=', 1)]</field>
+ </record>
+
+ <record id="rule_question_officer_all" model="ir.rule">
+  <field name="name">Learning Officers: all question records</field>
+  <field name="model_id" ref="model_sacco_learning_question"/>
+  <field name="groups" eval="[(4, ref('group_learning_officer'))]"/>
+  <field name="domain_force">[(1, '=', 1)]</field>
+ </record>
+
+ <record id="rule_option_officer_all" model="ir.rule">
+  <field name="name">Learning Officers: all option records</field>
+  <field name="model_id" ref="model_sacco_learning_option"/>
+  <field name="groups" eval="[(4, ref('group_learning_officer'))]"/>
+  <field name="domain_force">[(1, '=', 1)]</field>
+ </record>
+ <!-- Department Learning Managers are separate from both the learner and
+      officer groups. Officers retain the organization-wide rules above. -->
+ <record id="rule_manager_course_department" model="ir.rule">
+  <field name="name">Department Managers: courses for their department</field>
+  <field name="model_id" ref="model_sacco_learning_course"/>
+  <field name="groups" eval="[(4, ref('group_learning_manager'))]"/>
+  <field name="domain_force">['|', '&amp;', ('department_id', '!=', False), ('department_id', '=', user.employee_id.department_id.id), ('audience_department_ids', 'in', [user.employee_id.department_id.id])]</field>
+ </record>
+ <record id="rule_manager_lesson_department" model="ir.rule">
+  <field name="name">Department Managers: lessons for their department</field>
+  <field name="model_id" ref="model_sacco_learning_lesson"/>
+  <field name="groups" eval="[(4, ref('group_learning_manager'))]"/>
+  <field name="domain_force">['|', '&amp;', ('course_id.department_id', '!=', False), ('course_id.department_id', '=', user.employee_id.department_id.id), ('course_id.audience_department_ids', 'in', [user.employee_id.department_id.id])]</field>
+ </record>
+ <record id="rule_manager_assignment_department" model="ir.rule">
+  <field name="name">Department Managers: assignments for their department</field>
+  <field name="model_id" ref="model_sacco_learning_assignment"/>
+  <field name="groups" eval="[(4, ref('group_learning_manager'))]"/>
+  <field name="domain_force">['|', '&amp;', ('department_id', '!=', False), ('department_id', '=', user.employee_id.department_id.id), '&amp;', ('employee_id.department_id', '!=', False), ('employee_id.department_id', '=', user.employee_id.department_id.id)]</field>
+ </record>
+ <record id="rule_manager_enrolment_department" model="ir.rule">
+  <field name="name">Department Managers: enrolments for their department</field>
+  <field name="model_id" ref="model_sacco_learning_enrolment"/>
+  <field name="groups" eval="[(4, ref('group_learning_manager'))]"/>
+  <field name="domain_force">[('employee_id.department_id', '!=', False), ('employee_id.department_id', '=', user.employee_id.department_id.id)]</field>
+ </record>
+ <record id="rule_manager_progress_department" model="ir.rule">
+  <field name="name">Department Managers: progress for their department</field>
+  <field name="model_id" ref="model_sacco_learning_progress"/>
+  <field name="groups" eval="[(4, ref('group_learning_manager'))]"/>
+  <field name="domain_force">[('enrolment_id.employee_id.department_id', '!=', False), ('enrolment_id.employee_id.department_id', '=', user.employee_id.department_id.id)]</field>
+ </record>
+ <record id="rule_manager_assessment_department" model="ir.rule">
+  <field name="name">Department Managers: assessments for their department</field>
+  <field name="model_id" ref="model_sacco_learning_assessment"/>
+  <field name="groups" eval="[(4, ref('group_learning_manager'))]"/>
+  <field name="domain_force">['|', '&amp;', ('course_id.department_id', '!=', False), ('course_id.department_id', '=', user.employee_id.department_id.id), ('course_id.audience_department_ids', 'in', [user.employee_id.department_id.id])]</field>
+ </record>
+ <record id="rule_manager_question_department" model="ir.rule">
+  <field name="name">Department Managers: questions for their department</field>
+  <field name="model_id" ref="model_sacco_learning_question"/>
+  <field name="groups" eval="[(4, ref('group_learning_manager'))]"/>
+  <field name="domain_force">['|', '&amp;', ('lesson_id.course_id.department_id', '!=', False), ('lesson_id.course_id.department_id', '=', user.employee_id.department_id.id), ('lesson_id.course_id.audience_department_ids', 'in', [user.employee_id.department_id.id])]</field>
+ </record>
+ <record id="rule_manager_option_department" model="ir.rule">
+  <field name="name">Department Managers: options for their department</field>
+  <field name="model_id" ref="model_sacco_learning_option"/>
+  <field name="groups" eval="[(4, ref('group_learning_manager'))]"/>
+  <field name="domain_force">['|', '&amp;', ('question_id.lesson_id.course_id.department_id', '!=', False), ('question_id.lesson_id.course_id.department_id', '=', user.employee_id.department_id.id), ('question_id.lesson_id.course_id.audience_department_ids', 'in', [user.employee_id.department_id.id])]</field>
+ </record>
+ <record id="rule_manager_attempt_department" model="ir.rule">
+  <field name="name">Department Managers: attempts for their department</field>
+  <field name="model_id" ref="model_sacco_learning_attempt"/>
+  <field name="groups" eval="[(4, ref('group_learning_manager'))]"/>
+  <field name="domain_force">[('enrolment_id.employee_id.department_id', '!=', False), ('enrolment_id.employee_id.department_id', '=', user.employee_id.department_id.id)]</field>
+ </record>
+ <record id="rule_manager_answer_department" model="ir.rule">
+  <field name="name">Department Managers: answers for their department</field>
+  <field name="model_id" ref="model_sacco_learning_answer"/>
+  <field name="groups" eval="[(4, ref('group_learning_manager'))]"/>
+  <field name="domain_force">[('attempt_id.enrolment_id.employee_id.department_id', '!=', False), ('attempt_id.enrolment_id.employee_id.department_id', '=', user.employee_id.department_id.id)]</field>
+ </record>
+ <record id="rule_manager_certificate_department" model="ir.rule">
+  <field name="name">Department Managers: certificates for their department</field>
+  <field name="model_id" ref="model_sacco_learning_certificate"/>
+  <field name="groups" eval="[(4, ref('group_learning_manager'))]"/>
+  <field name="domain_force">[('employee_id.department_id', '!=', False), ('employee_id.department_id', '=', user.employee_id.department_id.id)]</field>
+ </record>
+</odoo>

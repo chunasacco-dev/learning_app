@@ -1,0 +1,83 @@
+<odoo>
+    <record id="view_attempt_tree" model="ir.ui.view">
+        <field name="name">sacco.learning.attempt.tree</field>
+        <field name="model">sacco.learning.attempt</field>
+        <field name="priority" eval="1"/>
+        <field name="arch" type="xml">
+            <tree string="Assessment Attempts" decoration-success="passed" decoration-danger="state == 'graded' and not passed">
+                <field name="user_id"/>
+                <field name="assessment_id"/>
+                <field name="enrolment_id" optional="hide"/>
+                <field name="attempt_number"/>
+                <field name="started_at"/>
+                <field name="submitted_at" optional="show"/>
+                <field name="score" sum="Total Score"/>
+                <field name="percentage" avg="Average %"/>
+                <field name="passed"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_attempt_form" model="ir.ui.view">
+        <field name="name">sacco.learning.attempt.form</field>
+        <field name="model">sacco.learning.attempt</field>
+        <field name="arch" type="xml">
+            <form string="Assessment Attempt">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="in_progress,submitted,graded,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="assessment_id"/></h1></div>
+                    <group>
+                        <group string="Attempt">
+                            <field name="user_id"/>
+                            <field name="enrolment_id"/>
+                            <field name="attempt_number"/>
+                            <field name="started_at"/>
+                            <field name="submitted_at"/>
+                        </group>
+                        <group string="Result">
+                            <field name="score"/>
+                            <field name="total_marks"/>
+                            <field name="percentage"/>
+                            <field name="passed"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Submitted Answers">
+                            <field name="answer_ids" readonly="1">
+                                <tree>
+                                    <field name="question_id"/>
+                                    <field name="selected_option_ids" widget="many2many_tags"/>
+                                    <field name="text_answer" optional="hide"/>
+                                    <field name="awarded_marks"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_attempt_search" model="ir.ui.view">
+        <field name="name">sacco.learning.attempt.search</field>
+        <field name="model">sacco.learning.attempt</field>
+        <field name="arch" type="xml">
+            <search string="Search Assessment Attempts">
+                <field name="user_id"/>
+                <field name="assessment_id"/>
+                <filter name="passed" string="Passed" domain="[('state', '=', 'graded'), ('passed', '=', True)]"/>
+                <filter name="not_passed" string="Not Passed" domain="[('state', '=', 'graded'), ('passed', '=', False)]"/>
+                <filter name="open" string="In Progress" domain="[('state', '=', 'in_progress')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_assessment" string="Assessment" context="{'group_by': 'assessment_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_passed" string="Result" context="{'group_by': 'passed'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

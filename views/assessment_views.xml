@@ -1,0 +1,72 @@
+<odoo>
+    <record id="view_assessment_tree" model="ir.ui.view">
+        <field name="name">sacco.learning.assessment.tree</field>
+        <field name="model">sacco.learning.assessment</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="course_id"/>
+                <field name="pass_mark"/>
+                <field name="max_attempts"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_assessment_form" model="ir.ui.view">
+        <field name="name">sacco.learning.assessment.form</field>
+        <field name="model">sacco.learning.assessment</field>
+        <field name="arch" type="xml">
+            <form string="Assessment">
+                <header>
+                    <button name="action_activate" type="object" string="Activate"
+                            attrs="{'invisible': [('state', '!=', 'draft')] }"/>
+                    <button name="action_close" type="object" string="Close"
+                            attrs="{'invisible': [('state', '!=', 'active')] }"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,closed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="course_id"/>
+                        <field name="lesson_id" domain="[('course_id', '=', course_id)]"/>
+                    </group>
+                    <group>
+                        <field name="pass_mark"/>
+                        <field name="max_attempts"/>
+                        <field name="time_limit_minutes"/>
+                        <field name="randomise_questions"/>
+                    </group>
+                    <notebook>
+                        <page string="Questions">
+                            <field name="question_ids" domain="[('lesson_id.course_id', '=', course_id)]">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="lesson_id"/>
+                                    <field name="marks"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Attempts">
+                            <field name="attempt_ids" readonly="1">
+                                <tree>
+                                    <field name="user_id"/>
+                                    <field name="attempt_number"/>
+                                    <field name="score"/>
+                                    <field name="percentage"/>
+                                    <field name="passed"/>
+                                    <field name="state"/>
+
+                                    <button name="action_grade"
+                                            type="object"
+                                            string="Grade"
+                                            attrs="{'invisible': [('state', '!=', 'submitted')]}"
+                                            groups="learning_app.group_learning_officer,learning_app.group_learning_manager"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

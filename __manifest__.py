@@ -45,11 +45,15 @@
         "views/lesson_views.xml", 
         "views/assignment_views.xml",
         "views/assessment_views.xml",
+        "views/enrolment_views.xml",
+        "views/attempt_views.xml",
+        "views/progress_views.xml",
         "views/question_views.xml",
         "views/certificate_views.xml",
         "reports/certificate_report.xml",
         "views/menu.xml",
         "views/portal_templates.xml",
+        "views/admin_dashboard.xml",
         ],
 
     # only loaded in demonstration mode

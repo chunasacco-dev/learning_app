@@ -1,0 +1,8 @@
+<odoo>
+ <record id="seq_learning_certificate" model="ir.sequence">
+  <field name="name">Learning Certificate</field>
+  <field name="code">sacco.learning.certificate</field>
+  <field name="prefix">SACCO-LMS/%(year)s/</field>
+  <field name="padding">5</field>
+ </record>
+</odoo>

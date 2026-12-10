@@ -1,0 +1,177 @@
+
+<odoo>
+    <data>
+
+        <!-- Main Learning Menu -->
+        <menuitem
+            id="menu_learning_app_root"
+            name="Learning"
+            sequence="35"
+            groups="learning_app.group_learning_officer,learning_app.group_learning_manager"/>
+
+        <record id="action_learning_operations_dashboard" model="ir.actions.act_url">
+            <field name="name">Learning Operations Dashboard</field>
+            <field name="url">/learning/admin</field>
+            <field name="target">self</field>
+        </record>
+
+        <menuitem
+            id="menu_learning_operations_dashboard"
+            name="Operations Dashboard"
+            parent="menu_learning_app_root"
+            action="action_learning_operations_dashboard"
+            sequence="1"
+            groups="learning_app.group_learning_officer,learning_app.group_learning_manager"/>
+
+        <menuitem
+            id="menu_learning_questions"
+            name="Questions"
+            parent="menu_learning_app_root"
+            action="action_questions"
+            sequence="40"
+            groups="learning_app.group_learning_officer,learning_app.group_learning_manager"/>
+
+        <!-- Lessons Action -->
+        <record id="action_lessons" model="ir.actions.act_window">
+            <field name="name">Lessons</field>
+            <field name="res_model">sacco.learning.lesson</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Assignments Action -->
+        <record id="action_assignments" model="ir.actions.act_window">
+            <field name="name">Assignments</field>
+            <field name="res_model">sacco.learning.assignment</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Assessments Action -->
+        <record id="action_assessments" model="ir.actions.act_window">
+            <field name="name">Assessments</field>
+            <field name="res_model">sacco.learning.assessment</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_enrolments" model="ir.actions.act_window">
+            <field name="name">Enrolments</field>
+            <field name="res_model">sacco.learning.enrolment</field>
+            <field name="view_mode">tree,form,graph,pivot</field>
+            <field name="search_view_id" ref="view_enrolment_search"/>
+        </record>
+
+        <record id="action_enrolment_reports" model="ir.actions.act_window">
+            <field name="name">Enrolment Analysis</field>
+            <field name="res_model">sacco.learning.enrolment</field>
+            <field name="view_mode">graph,pivot,tree</field>
+            <field name="search_view_id" ref="view_enrolment_search"/>
+        </record>
+
+        <record id="action_attempts" model="ir.actions.act_window">
+            <field name="name">Assessment Attempts</field>
+            <field name="res_model">sacco.learning.attempt</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_attempt_search"/>
+        </record>
+
+        <record id="action_progress" model="ir.actions.act_window">
+            <field name="name">Lesson Progress</field>
+            <field name="res_model">sacco.learning.progress</field>
+            <field name="view_mode">tree</field>
+            <field name="search_view_id" ref="view_progress_search"/>
+        </record>
+
+        
+
+        <!-- Certificates Action -->
+        <record id="action_certificates" model="ir.actions.act_window">
+            <field name="name">Certificates</field>
+            <field name="res_model">sacco.learning.certificate</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Courses Menu -->
+        <menuitem
+            id="menu_courses"
+            name="Courses"
+            parent="menu_learning_app_root"
+            action="action_courses"
+            sequence="10"
+        />
+
+        <!-- Lessons Menu -->
+        <menuitem
+            id="menu_lessons"
+            name="Lessons"
+            parent="menu_learning_app_root"
+            action="action_lessons"
+            sequence="20"
+        />
+
+        <!-- Assignments Menu -->
+        <menuitem
+            id="menu_assignments"
+            name="Assignments"
+            parent="menu_learning_app_root"
+            action="action_assignments"
+            sequence="30"
+        />
+
+        <!-- Assessments Menu -->
+        <menuitem
+            id="menu_assessments"
+            name="Assessments"
+            parent="menu_learning_app_root"
+            action="action_assessments"
+            sequence="40"
+        />
+
+        <!-- Certificates Menu -->
+        <menuitem
+            id="menu_certificates"
+            name="Certificates"
+            parent="menu_learning_app_root"
+            action="action_certificates"
+            sequence="50"
+        />
+
+        <menuitem
+            id="menu_enrolments"
+            name="Enrolments"
+            parent="menu_learning_app_root"
+            action="action_enrolments"
+            sequence="35"
+            groups="learning_app.group_learning_officer,learning_app.group_learning_manager"/>
+
+        <menuitem
+            id="menu_attempts"
+            name="Assessment Attempts"
+            parent="menu_learning_app_root"
+            action="action_attempts"
+            sequence="45"
+            groups="learning_app.group_learning_officer,learning_app.group_learning_manager"/>
+
+        <menuitem
+            id="menu_progress"
+            name="Lesson Progress"
+            parent="menu_learning_app_root"
+            action="action_progress"
+            sequence="55"
+            groups="learning_app.group_learning_officer,learning_app.group_learning_manager"/>
+
+        <menuitem
+            id="menu_learning_reports"
+            name="Reports"
+            parent="menu_learning_app_root"
+            sequence="60"
+            groups="learning_app.group_learning_officer,learning_app.group_learning_manager"/>
+
+        <menuitem
+            id="menu_enrolment_reports"
+            name="Enrolment Analysis"
+            parent="menu_learning_reports"
+            action="action_enrolment_reports"
+            sequence="10"
+            groups="learning_app.group_learning_officer,learning_app.group_learning_manager"/>
+
+    </data>
+</odoo>

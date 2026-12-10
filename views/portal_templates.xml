@@ -1,0 +1,1153 @@
+
+<odoo>
+
+    <!-- LEARNING DASHBOARD -->
+    <template id="portal_learning_home" name="My Learning">
+        <t t-call="portal.portal_layout">
+            <div class="tw-bg-slate-50 tw-min-h-screen">
+                <div class="tw-max-w-7xl tw-mx-auto tw-px-4 tw-py-8 sm:tw-px-6 lg:tw-px-8">
+
+                    <!-- Header -->
+                    <div class="tw-flex tw-flex-col sm:tw-flex-row tw-justify-between tw-items-start sm:tw-items-center tw-gap-4 tw-mb-8">
+                        <div>
+                            <p class="tw-text-sm tw-font-semibold tw-text-indigo-600 tw-mb-2">
+                                STAFF DEVELOPMENT
+                            </p>
+                            <h1 class="tw-text-3xl tw-font-bold tw-text-slate-900">
+                                My Learning
+                            </h1>
+                            <p class="tw-text-slate-500 tw-mt-2">
+                                Track your training and professional development.
+                            </p>
+                        </div>
+
+                        <div class="tw-flex tw-flex-wrap tw-gap-3">
+                        <a href="/my/learning/certificates"
+                           class="tw-inline-flex tw-items-center tw-justify-center tw-rounded-lg tw-border tw-border-slate-300 tw-bg-white tw-px-5 tw-py-3 tw-text-sm tw-font-semibold tw-text-slate-700 hover:tw-bg-slate-50">
+                            My Certificates
+                        </a>
+                        <a href="/my/learning/courses"
+                           class="tw-inline-flex tw-items-center tw-justify-center tw-rounded-lg tw-bg-indigo-600 tw-px-5 tw-py-3 tw-text-sm tw-font-semibold tw-text-white hover:tw-bg-indigo-700 tw-transition">
+                            Browse Courses
+                        </a>
+                        </div>
+                    </div>
+
+                    <!-- Summary -->
+                    <div class="tw-grid tw-grid-cols-1 sm:tw-grid-cols-3 tw-gap-5 tw-mb-10">
+
+                        <div class="tw-bg-white tw-rounded-xl tw-border tw-border-slate-200 tw-p-6">
+                            <p class="tw-text-sm tw-text-slate-500">
+                                Total Enrolments
+                            </p>
+                            <p class="tw-text-3xl tw-font-bold tw-text-slate-900 tw-mt-2"
+                               t-esc="enrolment_count"/>
+                        </div>
+
+                        <div class="tw-bg-white tw-rounded-xl tw-border tw-border-slate-200 tw-p-6">
+                            <p class="tw-text-sm tw-text-slate-500">
+                                Completed Courses
+                            </p>
+                            <p class="tw-text-3xl tw-font-bold tw-text-emerald-600 tw-mt-2"
+                               t-esc="completed_count"/>
+                        </div>
+
+                        <div class="tw-bg-white tw-rounded-xl tw-border tw-border-slate-200 tw-p-6">
+                            <p class="tw-text-sm tw-text-slate-500">
+                                Average Progress
+                            </p>
+                            <p class="tw-text-3xl tw-font-bold tw-text-indigo-600 tw-mt-2">
+                                <t t-esc="round(average_progress)"/>%
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Courses -->
+                    <div class="tw-mb-5">
+                        <h2 class="tw-text-xl tw-font-bold tw-text-slate-900">
+                            Your Courses
+                        </h2>
+                        <p class="tw-text-sm tw-text-slate-500 tw-mt-1">
+                            Continue where you left off.
+                        </p>
+                    </div>
+
+                    <t t-if="enrolments">
+                        <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 xl:tw-grid-cols-3 tw-gap-6">
+
+                            <t t-foreach="enrolments" t-as="e">
+                                <div class="tw-bg-white tw-rounded-xl tw-border tw-border-slate-200 tw-p-6 tw-flex tw-flex-col">
+
+                                    <div class="tw-flex tw-justify-between tw-items-start tw-gap-3">
+                                        <span class="tw-text-xs tw-font-semibold tw-uppercase tw-tracking-wide tw-text-indigo-600">
+                                            <t t-esc="e.course_id.category"/>
+                                        </span>
+
+                                        <span t-if="e.state == 'completed'"
+                                              class="tw-text-xs tw-font-semibold tw-rounded-full tw-px-3 tw-py-1 tw-bg-emerald-50 tw-text-emerald-700">
+                                            Completed
+                                        </span>
+                                        <span t-else=""
+                                              class="tw-text-xs tw-font-semibold tw-rounded-full tw-px-3 tw-py-1 tw-bg-indigo-50 tw-text-indigo-700">
+                                            In Progress
+                                        </span>
+                                    </div>
+
+                                    <h3 class="tw-text-lg tw-font-bold tw-text-slate-900 tw-mt-4">
+                                        <t t-esc="e.course_id.name"/>
+                                    </h3>
+
+                                    <p class="tw-text-sm tw-text-slate-500 tw-mt-2 tw-mb-6">
+                                        <t t-esc="e.course_id.summary or 'Continue your learning journey.'"/>
+                                    </p>
+
+                                    <div class="tw-mt-auto">
+                                        <div class="tw-flex tw-justify-between tw-text-sm tw-mb-2">
+                                            <span class="tw-text-slate-500">
+                                                Progress
+                                            </span>
+                                            <span class="tw-font-semibold tw-text-slate-900">
+                                                <t t-esc="round(e.progress_percent or 0)"/>%
+                                            </span>
+                                        </div>
+
+                                        <div class="tw-w-full tw-h-2 tw-rounded-full tw-bg-slate-100">
+                                            <div class="tw-h-2 tw-rounded-full tw-bg-indigo-600"
+                                                 t-att-style="'width: ' + str(e.progress_percent or 0) + '%'"/>
+                                        </div>
+
+                                        <a t-att-href="'/my/learning/course/%s' % e.course_id.id"
+                                           class="tw-inline-flex tw-items-center tw-justify-center tw-w-full tw-mt-6 tw-rounded-lg tw-border tw-border-slate-300 tw-px-4 tw-py-2.5 tw-text-sm tw-font-semibold tw-text-slate-700 hover:tw-bg-slate-50">
+                                            Continue Learning
+                                        </a>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+
+                    <!-- Empty State -->
+                    <t t-else="">
+                        <div class="tw-bg-white tw-rounded-xl tw-border tw-border-slate-200 tw-p-10 tw-text-center">
+                            <h3 class="tw-text-lg tw-font-semibold tw-text-slate-900">
+                                No courses yet
+                            </h3>
+                            <p class="tw-text-sm tw-text-slate-500 tw-mt-2">
+                                Browse the course catalogue to find available training.
+                            </p>
+                            <a href="/my/learning/courses"
+                               class="tw-inline-block tw-mt-5 tw-rounded-lg tw-bg-indigo-600 tw-px-5 tw-py-3 tw-text-sm tw-font-semibold tw-text-white">
+                                Explore Courses
+                            </a>
+                        </div>
+                    </t>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- COURSE CATALOGUE -->
+        
+
+    <template id="portal_learning_catalogue" name="Course Catalogue">
+        <t t-call="portal.portal_layout">
+            <div class="tw-min-h-screen tw-bg-slate-50">
+                <div class="tw-mx-auto tw-max-w-7xl tw-px-4 tw-py-10 sm:tw-px-6 lg:tw-px-8">
+
+                    <!-- Header -->
+                    <div class="tw-mb-10">
+                        <a href="/my/learning"
+                        class="tw-mb-6 tw-inline-flex tw-items-center tw-gap-2 tw-text-sm tw-font-medium tw-text-indigo-600 hover:tw-text-indigo-800">
+                            <span aria-hidden="true">←</span>
+                            Back to My Learning
+                        </a>
+
+                        <div class="tw-flex tw-flex-col tw-gap-5 sm:tw-flex-row sm:tw-items-end sm:tw-justify-between">
+                            <div>
+                                <p class="tw-mb-2 tw-text-xs tw-font-bold tw-uppercase tw-tracking-wider tw-text-indigo-600">
+                                    Staff Development
+                                </p>
+                                <h1 class="tw-text-3xl tw-font-bold tw-tracking-tight tw-text-slate-900 sm:tw-text-4xl">
+                                    Course Catalogue
+                                </h1>
+                                <p class="tw-mt-3 tw-max-w-2xl tw-text-sm tw-leading-6 tw-text-slate-500">
+                                    Discover training opportunities, strengthen your skills and advance your professional development.
+                                </p>
+                            </div>
+
+                            <div class="tw-flex tw-items-center tw-gap-3 tw-rounded-xl tw-border tw-border-slate-200 tw-bg-white tw-px-5 tw-py-3">
+                                <span class="tw-text-2xl tw-font-bold tw-text-slate-900"
+                                    t-esc="len(courses)"/>
+                                <span class="tw-text-sm tw-text-slate-500">
+                                    Available Courses
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Grid -->
+                    <t t-if="courses">
+                        <div class="tw-grid tw-grid-cols-1 tw-gap-6 sm:tw-grid-cols-2 xl:tw-grid-cols-3">
+
+                            <t t-foreach="courses" t-as="c">
+                                <t t-set="enrolment" t-value="enrolments_by_course.get(c.id)"/>
+                                <article class="tw-flex tw-flex-col tw-overflow-hidden tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-transition hover:tw--translate-y-1 hover:tw-shadow-lg">
+
+                                    <div class="tw-flex tw-flex-1 tw-flex-col tw-p-6">
+
+                                        <!-- Category and Status -->
+                                        <div class="tw-flex tw-min-h-7 tw-flex-wrap tw-items-center tw-justify-between tw-gap-2">
+                                            <span t-field="c.category"
+                                                class="tw-inline-flex tw-rounded-full tw-bg-indigo-50 tw-px-3 tw-py-1 tw-text-xs tw-font-semibold tw-text-indigo-700"/>
+
+                                            <span t-if="c.mandatory"
+                                                class="tw-rounded-full tw-bg-amber-50 tw-px-3 tw-py-1 tw-text-xs tw-font-semibold tw-text-amber-700">
+                                                Mandatory
+                                            </span>
+                                            <span t-if="enrolment and enrolment.state == 'completed'"
+                                                class="tw-rounded-full tw-bg-emerald-50 tw-px-3 tw-py-1 tw-text-xs tw-font-semibold tw-text-emerald-700">
+                                                Completed
+                                            </span>
+                                            <span t-elif="enrolment and enrolment.state == 'in_progress'"
+                                                class="tw-rounded-full tw-bg-indigo-50 tw-px-3 tw-py-1 tw-text-xs tw-font-semibold tw-text-indigo-700">
+                                                In Progress
+                                            </span>
+                                            <span t-elif="enrolment"
+                                                class="tw-rounded-full tw-bg-sky-50 tw-px-3 tw-py-1 tw-text-xs tw-font-semibold tw-text-sky-700">
+                                                Enrolled
+                                            </span>
+                                        </div>
+
+                                        <!-- Course Details -->
+                                        <div class="tw-mt-5">
+                                            <h2 class="tw-text-xl tw-font-bold tw-leading-snug tw-text-slate-900">
+                                                <t t-esc="c.name"/>
+                                            </h2>
+
+                                            <p t-if="c.summary"
+                                                class="tw-mt-3 tw-text-sm tw-leading-6 tw-text-slate-500"
+                                                t-esc="c.summary"/>
+                                            <div t-elif="c.description"
+                                                t-field="c.description"
+                                                class="tw-mt-3 tw-max-h-24 tw-overflow-hidden tw-text-sm tw-leading-6 tw-text-slate-500"/>
+                                            <p t-else=""
+                                                class="tw-mt-3 tw-text-sm tw-leading-6 tw-text-slate-500">
+                                                Explore this course to learn more about its content and objectives.
+                                            </p>
+                                        </div>
+
+                                        <!-- Metadata -->
+                                        <div class="tw-mt-6 tw-grid tw-grid-cols-2 tw-gap-4 tw-border-t tw-border-slate-100 tw-pt-5">
+
+                                            <div>
+                                                <p class="tw-text-xs tw-font-medium tw-uppercase tw-tracking-wide tw-text-slate-400">
+                                                    Duration
+                                                </p>
+                                                <p class="tw-mt-1 tw-text-sm tw-font-semibold tw-text-slate-900">
+                                                    <t t-esc="c.duration_hours"/> hours
+                                                </p>
+                                            </div>
+
+                                            <div>
+                                                <p class="tw-text-xs tw-font-medium tw-uppercase tw-tracking-wide tw-text-slate-400">
+                                                    Lessons
+                                                </p>
+                                                <p class="tw-mt-1 tw-text-sm tw-font-semibold tw-text-slate-900">
+                                                    <t t-esc="c.lesson_count"/>
+                                                </p>
+                                            </div>
+
+                                        </div>
+
+                                        <!-- Action -->
+                                        <div class="tw-mt-auto tw-pt-7">
+                                            <a t-att-href="'/my/learning/course/%s' % c.id"
+                                            class="tw-flex tw-w-full tw-items-center tw-justify-center tw-rounded-xl tw-bg-indigo-600 tw-px-4 tw-py-3 tw-text-sm tw-font-semibold tw-text-white tw-transition hover:tw-bg-indigo-700">
+                                                <t t-if="enrolment">Continue Learning</t>
+                                                <t t-else="">View Course</t>
+                                                <span class="tw-ml-2" aria-hidden="true">→</span>
+                                            </a>
+                                        </div>
+
+                                    </div>
+                                </article>
+                            </t>
+
+                        </div>
+                    </t>
+
+                    <!-- Empty State -->
+                    <t t-else="">
+                        <div class="tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-px-6 tw-py-20 tw-text-center">
+
+                            <div class="tw-mx-auto tw-flex tw-h-16 tw-w-16 tw-items-center tw-justify-center tw-rounded-2xl tw-bg-indigo-50">
+                                <span class="tw-text-3xl tw-font-light tw-text-indigo-600">+</span>
+                            </div>
+
+                            <h2 class="tw-mt-6 tw-text-xl tw-font-bold tw-text-slate-900">
+                                No courses available
+                            </h2>
+
+                            <p class="tw-mx-auto tw-mt-2 tw-max-w-md tw-text-sm tw-leading-6 tw-text-slate-500">
+                                There are currently no published courses in the catalogue. Please check again later.
+                            </p>
+
+                            <a href="/my/learning"
+                            class="tw-mt-7 tw-inline-flex tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-slate-300 tw-px-5 tw-py-3 tw-text-sm tw-font-semibold tw-text-slate-700 tw-transition hover:tw-bg-slate-50">
+                                Return to My Learning
+                            </a>
+
+                        </div>
+                    </t>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+
+    <!-- COURSE DETAIL -->
+
+    <template id="portal_course_detail" name="Course Detail">
+        <t t-call="portal.portal_layout">
+            <div class="tw-bg-slate-50 tw-min-h-screen">
+                <div class="tw-max-w-7xl tw-mx-auto tw-px-4 tw-py-8 sm:tw-px-6 lg:tw-px-8">
+
+                    <!-- Navigation -->
+                    <a href="/my/learning/courses"
+                    class="tw-inline-flex tw-items-center tw-text-sm tw-font-medium tw-text-indigo-600 hover:tw-text-indigo-800 tw-mb-6">
+                        Back to Course Catalogue
+                    </a>
+
+                    <!-- Course Header -->
+                    <div class="tw-bg-white tw-rounded-2xl tw-border tw-border-slate-200 tw-p-6 sm:tw-p-8">
+
+                        <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-3 tw-mb-5">
+                           <span t-field="course.category"
+      class="tw-rounded-full tw-bg-indigo-50 tw-px-3 tw-py-1 tw-text-xs tw-font-semibold tw-text-indigo-700"/>
+
+                            <span t-if="course.mandatory"
+                                class="tw-rounded-full tw-bg-amber-50 tw-px-3 tw-py-1 tw-text-xs tw-font-semibold tw-text-amber-700">
+                                Mandatory Training
+                            </span>
+
+                            <span t-if="course.certification_required"
+                                class="tw-rounded-full tw-bg-emerald-50 tw-px-3 tw-py-1 tw-text-xs tw-font-semibold tw-text-emerald-700">
+                                Certification Required
+                            </span>
+                        </div>
+
+                        <h1 class="tw-text-3xl sm:tw-text-4xl tw-font-bold tw-text-slate-900">
+                            <t t-esc="course.name"/>
+                        </h1>
+
+                        <p class="tw-text-sm tw-font-medium tw-text-slate-400 tw-mt-2">
+                            Course Code: <t t-esc="course.code"/>
+                        </p>
+
+                        <p t-if="course.summary"
+                        class="tw-text-base tw-text-slate-600 tw-leading-7 tw-mt-5">
+                            <t t-esc="course.summary"/>
+                        </p>
+
+                        <!-- Course Metadata -->
+                        <div class="tw-grid tw-grid-cols-1 sm:tw-grid-cols-3 tw-gap-5 tw-border-t tw-border-slate-100 tw-mt-7 tw-pt-6">
+
+                            <div>
+                                <p class="tw-text-xs tw-text-slate-500">
+                                    Duration
+                                </p>
+                                <p class="tw-text-lg tw-font-semibold tw-text-slate-900 tw-mt-1">
+                                    <t t-esc="course.duration_hours"/> hours
+                                </p>
+                            </div>
+
+                            <div>
+                                <p class="tw-text-xs tw-text-slate-500">
+                                    Lessons
+                                </p>
+                                <p class="tw-text-lg tw-font-semibold tw-text-slate-900 tw-mt-1">
+                                    <t t-esc="len(course.lesson_ids.filtered(lambda l: l.active))"/>
+                                </p>
+                            </div>
+
+                            <div>
+                                <p class="tw-text-xs tw-text-slate-500">
+                                    Assessments
+                                </p>
+                                <p class="tw-text-lg tw-font-semibold tw-text-slate-900 tw-mt-1">
+                                    <t t-esc="len(course.assessment_ids.filtered(lambda a: a.state == 'active'))"/>
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <!-- Enrolment Status -->
+                        <div class="tw-border-t tw-border-slate-100 tw-mt-7 tw-pt-6">
+
+                            <t t-if="enrolment">
+
+                                <div class="tw-flex tw-flex-col sm:tw-flex-row sm:tw-items-center sm:tw-justify-between tw-gap-5">
+
+                                    <div>
+                                        <span t-if="enrolment.state == 'completed'"
+                                            class="tw-inline-flex tw-rounded-full tw-bg-emerald-50 tw-px-3 tw-py-1 tw-text-xs tw-font-semibold tw-text-emerald-700">
+                                            Completed
+                                        </span>
+
+                                        <span t-elif="enrolment.state == 'in_progress'"
+                                            class="tw-inline-flex tw-rounded-full tw-bg-indigo-50 tw-px-3 tw-py-1 tw-text-xs tw-font-semibold tw-text-indigo-700">
+                                            In Progress
+                                        </span>
+
+                                        <span t-else=""
+                                            class="tw-inline-flex tw-rounded-full tw-bg-sky-50 tw-px-3 tw-py-1 tw-text-xs tw-font-semibold tw-text-sky-700">
+                                            Enrolled
+                                        </span>
+
+                                        <p class="tw-text-sm tw-text-slate-500 tw-mt-2">
+                                            Your course progress
+                                        </p>
+
+                                        <p class="tw-text-2xl tw-font-bold tw-text-slate-900 tw-mt-1">
+                                            <t t-esc="round(enrolment.progress_percent or 0)"/>%
+                                        </p>
+                                    </div>
+
+                                    <a href="#course-lessons"
+                                    class="tw-inline-flex tw-items-center tw-justify-center tw-rounded-lg tw-bg-indigo-600 tw-px-6 tw-py-3 tw-text-sm tw-font-semibold tw-text-white hover:tw-bg-indigo-700">
+                                        Continue Learning
+                                    </a>
+
+                                </div>
+
+                                <div class="tw-w-full tw-h-2 tw-rounded-full tw-bg-slate-100 tw-mt-4">
+                                    <div class="tw-h-2 tw-rounded-full tw-bg-indigo-600"
+                                        t-att-style="'width: ' + str(enrolment.progress_percent or 0) + '%'"/>
+                                </div>
+
+                            </t>
+
+                            <t t-elif="course.self_enrolment">
+                                <div class="tw-flex tw-flex-col sm:tw-flex-row sm:tw-items-center sm:tw-justify-between tw-gap-5">
+                                    <div>
+                                        <h3 class="tw-text-lg tw-font-semibold tw-text-slate-900">
+                                            Ready to start learning?
+                                        </h3>
+                                        <p class="tw-text-sm tw-text-slate-500 tw-mt-1">
+                                            Enrol in this course to access its lessons and assessments.
+                                        </p>
+                                    </div>
+
+                                    <form t-att-action="'/my/learning/course/%s/enrol' % course.id"
+                                        method="post">
+                                        <input type="hidden"
+                                            name="csrf_token"
+                                            t-att-value="request.csrf_token()"/>
+
+                                        <button type="submit"
+                                                class="tw-inline-flex tw-items-center tw-justify-center tw-rounded-lg tw-bg-indigo-600 tw-px-6 tw-py-3 tw-text-sm tw-font-semibold tw-text-white hover:tw-bg-indigo-700">
+                                            Enrol Now
+                                        </button>
+                                    </form>
+                                </div>
+                            </t>
+
+                            <t t-else="">
+                                <div class="tw-rounded-lg tw-bg-slate-50 tw-p-4">
+                                    <p class="tw-text-sm tw-font-medium tw-text-slate-700">
+                                        Enrolment is managed by your training administrator.
+                                    </p>
+                                    <p class="tw-text-sm tw-text-slate-500 tw-mt-1">
+                                        Contact your administrator to be assigned this course.
+                                    </p>
+                                </div>
+                            </t>
+
+                        </div>
+                    </div>
+
+                    <!-- Course Description -->
+                    <div class="tw-grid tw-grid-cols-1 lg:tw-grid-cols-3 tw-gap-6 tw-mt-8">
+
+                        <div class="lg:tw-col-span-2 tw-space-y-6">
+
+                            <div t-if="course.description"
+                                class="tw-bg-white tw-rounded-xl tw-border tw-border-slate-200 tw-p-6">
+                                <h2 class="tw-text-xl tw-font-bold tw-text-slate-900 tw-mb-4">
+                                    About This Course
+                                </h2>
+                                <div class="tw-text-sm tw-text-slate-600 tw-leading-7"
+                                    t-field="course.description"/>
+                            </div>
+
+                            <div t-if="course.objectives"
+                                class="tw-bg-white tw-rounded-xl tw-border tw-border-slate-200 tw-p-6">
+                                <h2 class="tw-text-xl tw-font-bold tw-text-slate-900 tw-mb-4">
+                                    Learning Objectives
+                                </h2>
+                                <div class="tw-text-sm tw-text-slate-600 tw-leading-7"
+                                    t-field="course.objectives"/>
+                            </div>
+
+                            <!-- Lessons -->
+                            <div id="course-lessons"
+                                class="tw-bg-white tw-rounded-xl tw-border tw-border-slate-200 tw-p-6">
+
+                                <div class="tw-flex tw-items-center tw-justify-between tw-gap-3 tw-mb-5">
+                                    <h2 class="tw-text-xl tw-font-bold tw-text-slate-900">
+                                        Course Lessons
+                                    </h2>
+
+                                    <span class="tw-text-xs tw-font-medium tw-text-slate-500">
+                                        <t t-esc="len(course.lesson_ids.filtered(lambda l: l.active))"/> lessons
+                                    </span>
+                                </div>
+
+                                <t t-set="active_lessons"
+                                t-value="course.lesson_ids.filtered(lambda l: l.active)"/>
+
+                                <t t-if="active_lessons">
+                                    <div class="tw-divide-y tw-divide-slate-100">
+
+                                        <t t-foreach="active_lessons" t-as="lesson">
+                                            <div class="tw-flex tw-items-center tw-justify-between tw-gap-4 tw-py-4">
+
+                                                <div class="tw-flex tw-items-center tw-gap-4 tw-min-w-0">
+
+                                                    <div class="tw-flex tw-h-10 tw-w-10 tw-shrink-0 tw-items-center tw-justify-center tw-rounded-lg tw-bg-indigo-50 tw-text-indigo-600">
+                                                        <span class="tw-text-sm tw-font-bold">
+                                                            <t t-esc="lesson_index + 1"/>
+                                                        </span>
+                                                    </div>
+
+                                                    <div class="tw-min-w-0">
+                                                        <h3 class="tw-text-sm tw-font-semibold tw-text-slate-900">
+                                                            <t t-esc="lesson.name"/>
+                                                        </h3>
+
+                                                        <p class="tw-text-xs tw-text-slate-500 tw-mt-1">
+                                                            <t t-esc="dict(lesson._fields['content_type'].selection).get(lesson.content_type, 'Lesson')"/>
+                                                        </p>
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="tw-shrink-0">
+                                                    <span t-if="progress_by_lesson.get(lesson.id) and progress_by_lesson.get(lesson.id).is_completed"
+                                                        class="tw-mr-3 tw-text-xs tw-font-semibold tw-text-emerald-700">
+                                                        Completed
+                                                    </span>
+                                                    <a t-if="enrolment and enrolment.state != 'withdrawn'"
+                                                    t-att-href="'/my/learning/lesson/%s' % lesson.id"
+                                                    class="tw-text-sm tw-font-semibold tw-text-indigo-600 hover:tw-text-indigo-800">
+                                                        Open
+                                                    </a>
+
+                                                    <span t-else=""
+                                                        class="tw-text-xs tw-font-medium tw-text-slate-400">
+                                                        Enrol to access
+                                                    </span>
+                                                </div>
+
+                                            </div>
+                                        </t>
+
+                                    </div>
+                                </t>
+
+                                <t t-else="">
+                                    <p class="tw-text-sm tw-text-slate-500">
+                                        No lessons are currently available.
+                                    </p>
+                                </t>
+
+                            </div>
+
+                            <!-- Assessments -->
+                            <div class="tw-bg-white tw-rounded-xl tw-border tw-border-slate-200 tw-p-6">
+
+                                <h2 class="tw-text-xl tw-font-bold tw-text-slate-900 tw-mb-5">
+                                    Assessments
+                                </h2>
+
+                                <t t-set="active_assessments"
+                                t-value="course.assessment_ids.filtered(lambda a: a.state == 'active')"/>
+
+                                <t t-if="active_assessments">
+                                    <div class="tw-space-y-3">
+
+                                        <t t-foreach="active_assessments" t-as="assessment">
+                                            <div class="tw-flex tw-flex-col sm:tw-flex-row sm:tw-items-center sm:tw-justify-between tw-gap-3 tw-rounded-lg tw-border tw-border-slate-200 tw-p-4">
+
+                                                <div>
+                                                    <h3 class="tw-text-sm tw-font-semibold tw-text-slate-900">
+                                                        <t t-esc="assessment.name"/>
+                                                    </h3>
+                                                    <p class="tw-text-xs tw-text-slate-500 tw-mt-1">
+                                                        Pass mark: <t t-esc="assessment.pass_mark"/>%
+                                                    </p>
+                                                </div>
+
+                                                <a t-if="enrolment and enrolment.state in ('enrolled', 'in_progress')"
+                                                t-att-href="'/my/learning/assessment/%s' % assessment.id"
+                                                class="tw-text-sm tw-font-semibold tw-text-indigo-600 hover:tw-text-indigo-800">
+                                                    View Assessment
+                                                </a>
+
+                                                <span t-else=""
+                                                    class="tw-text-xs tw-text-slate-400">
+                                                    Enrol to access
+                                                </span>
+
+                                            </div>
+                                        </t>
+
+                                    </div>
+                                </t>
+
+                                <t t-else="">
+                                    <p class="tw-text-sm tw-text-slate-500">
+                                        No active assessments are currently available.
+                                    </p>
+                                </t>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Course Summary Sidebar -->
+                        <div class="tw-space-y-6">
+
+                            <div class="tw-bg-white tw-rounded-xl tw-border tw-border-slate-200 tw-p-6">
+                                <h2 class="tw-text-lg tw-font-bold tw-text-slate-900 tw-mb-5">
+                                    Course Information
+                                </h2>
+
+                                <div class="tw-space-y-4">
+
+                                    <div>
+                                        <p class="tw-text-xs tw-text-slate-500">
+                                            Course Code
+                                        </p>
+                                        <p class="tw-text-sm tw-font-semibold tw-text-slate-900 tw-mt-1">
+                                            <t t-esc="course.code"/>
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <p class="tw-text-xs tw-text-slate-500">
+                                            Category
+                                        </p>
+                                        <p t-field="course.category" class="tw-text-sm tw-font-semibold tw-text-slate-900 tw-mt-1"/>
+                                    </div>
+
+                                    <div>
+                                        <p class="tw-text-xs tw-text-slate-500">
+                                            Duration
+                                        </p>
+                                        <p class="tw-text-sm tw-font-semibold tw-text-slate-900 tw-mt-1">
+                                            <t t-esc="course.duration_hours"/> hours
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <p class="tw-text-xs tw-text-slate-500">
+                                            Certification
+                                        </p>
+                                        <p class="tw-text-sm tw-font-semibold tw-text-slate-900 tw-mt-1">
+                                            <t t-if="course.certification_required">
+                                                Required
+                                            </t>
+                                            <t t-else="">
+                                                Not required
+                                            </t>
+                                        </p>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+    <!-- LESSON VIEWER -->
+
+    <template id="portal_lesson_viewer" name="Lesson Viewer">
+        <t t-call="portal.portal_layout">
+            <div class="tw-min-h-screen tw-bg-slate-50">
+                <div class="tw-mx-auto tw-max-w-5xl tw-px-4 tw-py-8 sm:tw-px-6 lg:tw-px-8">
+
+                    <!-- Navigation -->
+                    <div class="tw-mb-8">
+                        <a t-att-href="'/my/learning/course/%s' % course.id"
+                        class="tw-inline-flex tw-items-center tw-gap-2 tw-text-sm tw-font-medium tw-text-indigo-600 hover:tw-text-indigo-800">
+                            <span aria-hidden="true">←</span>
+                            <t t-esc="course.name"/>
+                        </a>
+                    </div>
+
+                    <!-- Lesson Header -->
+                    <div class="tw-mb-8">
+                        <p class="tw-mb-2 tw-text-xs tw-font-bold tw-uppercase tw-tracking-wider tw-text-indigo-600">
+                            Learning Centre
+                        </p>
+
+                        <h1 class="tw-text-3xl tw-font-bold tw-leading-tight tw-text-slate-900 sm:tw-text-4xl">
+                            <t t-esc="lesson.name"/>
+                        </h1>
+
+                        <div class="tw-mt-4">
+                            <span class="tw-inline-flex tw-rounded-full tw-bg-indigo-50 tw-px-3 tw-py-1 tw-text-xs tw-font-semibold tw-text-indigo-700">
+                                <t t-if="lesson.content_type == 'text'">Reading Material</t>
+                                <t t-if="lesson.content_type == 'video_external'">External Video</t>
+                                <t t-if="lesson.content_type == 'video_internal'">Course Video</t>
+                                <t t-if="lesson.content_type == 'document'">Learning Resource</t>
+                                <t t-if="lesson.content_type == 'link'">External Link</t>
+                            </span>
+                            <span t-if="progress.is_completed"
+                                class="tw-ml-2 tw-inline-flex tw-rounded-full tw-bg-emerald-50 tw-px-3 tw-py-1 tw-text-xs tw-font-semibold tw-text-emerald-700">
+                                Lesson completed
+                            </span>
+                        </div>
+
+                        <div class="tw-mt-5 tw-max-w-xl">
+                            <div class="tw-flex tw-items-center tw-justify-between tw-text-xs tw-text-slate-500">
+                                <span>Lesson <t t-esc="lesson_number"/> of <t t-esc="lesson_count"/></span>
+                                <span><t t-esc="round(enrolment.progress_percent or 0)"/>% course progress</span>
+                            </div>
+                            <div class="tw-mt-2 tw-h-2 tw-w-full tw-overflow-hidden tw-rounded-full tw-bg-slate-200">
+                                <div class="tw-h-full tw-rounded-full tw-bg-indigo-600"
+                                    t-att-style="'width: ' + str(enrolment.progress_percent or 0) + '%'"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lesson Content -->
+                    <div class="tw-overflow-hidden tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-shadow-sm">
+
+                        <!-- Text Lesson -->
+                        <t t-if="lesson.content_type == 'text'">
+                            <div class="tw-p-6 sm:tw-p-10">
+                                <div class="tw-prose tw-max-w-none">
+                                    <div t-field="lesson.content_html"/>
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- External Video -->
+                        <t t-if="lesson.content_type == 'video_external'">
+                            <div class="tw-p-6 sm:tw-p-10">
+                                <h2 class="tw-text-lg tw-font-bold tw-text-slate-900">
+                                    Watch the lesson
+                                </h2>
+                                <p class="tw-mt-2 tw-text-sm tw-text-slate-500">
+                                    Open the video using the link below.
+                                </p>
+
+                                <a t-att-href="lesson.video_url"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="tw-mt-6 tw-inline-flex tw-w-full tw-items-center tw-justify-center tw-rounded-xl tw-bg-indigo-600 tw-px-5 tw-py-4 tw-text-sm tw-font-semibold tw-text-white tw-transition hover:tw-bg-indigo-700 sm:tw-w-auto">
+                                    Open Video
+                                    <span class="tw-ml-2" aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        </t>
+
+                        <!-- Internal Video -->
+                        <t t-if="lesson.content_type == 'video_internal'">
+                            <div class="tw-p-4 sm:tw-p-6">
+                                <h2 class="tw-mb-4 tw-text-lg tw-font-bold tw-text-slate-900">
+                                    Lesson Video
+                                </h2>
+
+                                <video controls="controls"
+                                    preload="metadata"
+                                    class="tw-w-full tw-rounded-xl tw-bg-slate-950">
+                                    <source t-att-src="'/my/learning/lesson/%s/video' % lesson.id"/>
+                                    Your browser does not support embedded video.
+                                </video>
+                            </div>
+                        </t>
+
+                        <!-- Document -->
+                        <t t-if="lesson.content_type == 'document'">
+                            <div class="tw-p-6 sm:tw-p-10">
+                                <h2 class="tw-text-lg tw-font-bold tw-text-slate-900">
+                                    Learning Resources
+                                </h2>
+                                <p class="tw-mt-2 tw-text-sm tw-text-slate-500">
+                                    Access the supporting material for this lesson.
+                                </p>
+
+                                <div class="tw-mt-6 tw-flex tw-flex-col tw-gap-3">
+
+                                    <a t-if="lesson.resource_file"
+                                    t-att-href="'/my/learning/lesson/%s/resource' % lesson.id"
+                                    class="tw-flex tw-items-center tw-justify-between tw-gap-4 tw-rounded-xl tw-border tw-border-slate-200 tw-p-4 tw-transition hover:tw-border-indigo-300 hover:tw-bg-indigo-50">
+                                        <span class="tw-text-sm tw-font-semibold tw-text-slate-800">
+                                            Download Learning Material
+                                        </span>
+                                        <span class="tw-text-sm tw-font-semibold tw-text-indigo-600">
+                                            Download ↓
+                                        </span>
+                                    </a>
+
+                                    <a t-if="lesson.resource_url"
+                                    t-att-href="lesson.resource_url"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="tw-flex tw-items-center tw-justify-between tw-gap-4 tw-rounded-xl tw-border tw-border-slate-200 tw-p-4 tw-transition hover:tw-border-indigo-300 hover:tw-bg-indigo-50">
+                                        <span class="tw-text-sm tw-font-semibold tw-text-slate-800">
+                                            Open External Resource
+                                        </span>
+                                        <span class="tw-text-sm tw-font-semibold tw-text-indigo-600">
+                                            Open ↗
+                                        </span>
+                                    </a>
+
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- External Link -->
+                        <t t-if="lesson.content_type == 'link'">
+                            <div class="tw-p-6 sm:tw-p-10">
+                                <h2 class="tw-text-lg tw-font-bold tw-text-slate-900">
+                                    Additional Learning Material
+                                </h2>
+                                <p class="tw-mt-2 tw-text-sm tw-text-slate-500">
+                                    Follow the link below to access the learning material.
+                                </p>
+
+                                <a t-att-href="lesson.link_url"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="tw-mt-6 tw-inline-flex tw-w-full tw-items-center tw-justify-center tw-rounded-xl tw-bg-indigo-600 tw-px-5 tw-py-4 tw-text-sm tw-font-semibold tw-text-white tw-transition hover:tw-bg-indigo-700 sm:tw-w-auto">
+                                    Open Learning Link
+                                    <span class="tw-ml-2" aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        </t>
+
+                    </div>
+
+                    <!-- Completion -->
+                    <div class="tw-mt-8 tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-p-6 sm:tw-p-8">
+                        <t t-if="progress.is_completed">
+                            <div class="tw-flex tw-flex-col tw-gap-3 sm:tw-flex-row sm:tw-items-center sm:tw-justify-between">
+                                <div>
+                                    <h2 class="tw-text-lg tw-font-bold tw-text-emerald-700">Lesson completed</h2>
+                                    <p class="tw-mt-1 tw-text-sm tw-text-slate-500">Your course progress has been updated.</p>
+                                </div>
+                                <span t-if="progress.completed_at" class="tw-text-sm tw-text-slate-500">
+                                    Completed <span t-field="progress.completed_at" t-options="{'widget': 'datetime'}"/>
+                                </span>
+                            </div>
+                        </t>
+                        <t t-else="">
+                        <div class="tw-flex tw-flex-col tw-gap-5 sm:tw-flex-row sm:tw-items-center sm:tw-justify-between">
+                            <div>
+                                <h2 class="tw-text-lg tw-font-bold tw-text-slate-900">
+                                    Finished this lesson?
+                                </h2>
+                                <p class="tw-mt-1 tw-text-sm tw-text-slate-500">
+                                    Mark this lesson as complete to update your learning progress.
+                                </p>
+                            </div>
+
+                            <form t-att-action="'/my/learning/lesson/%s/complete' % lesson.id"
+                                method="post">
+                                <input type="hidden"
+                                    name="csrf_token"
+                                    t-att-value="request.csrf_token()"/>
+
+                                <button type="submit"
+                                        class="tw-inline-flex tw-w-full tw-items-center tw-justify-center tw-rounded-xl tw-bg-emerald-600 tw-px-6 tw-py-3 tw-text-sm tw-font-semibold tw-text-white tw-transition hover:tw-bg-emerald-700 sm:tw-w-auto">
+                                    Mark Complete
+                                    <span class="tw-ml-2" aria-hidden="true">✓</span>
+                                </button>
+                            </form>
+                        </div>
+                        </t>
+                    </div>
+
+                    <!-- Lesson Navigation -->
+                    <nav class="tw-mt-6 tw-grid tw-grid-cols-1 tw-gap-3 sm:tw-grid-cols-2" aria-label="Lesson navigation">
+                        <a t-if="previous_lesson"
+                            t-att-href="'/my/learning/lesson/%s' % previous_lesson.id"
+                            class="tw-flex tw-flex-col tw-rounded-xl tw-border tw-border-slate-200 tw-bg-white tw-p-4 tw-text-left tw-transition hover:tw-border-indigo-300 hover:tw-bg-indigo-50">
+                            <span class="tw-text-xs tw-font-medium tw-text-slate-500">Previous lesson</span>
+                            <span class="tw-mt-1 tw-text-sm tw-font-semibold tw-text-indigo-700">← <t t-esc="previous_lesson.name"/></span>
+                        </a>
+                        <a t-else=""
+                            t-att-href="'/my/learning/course/%s' % course.id"
+                            class="tw-flex tw-flex-col tw-rounded-xl tw-border tw-border-slate-200 tw-bg-white tw-p-4 tw-text-left tw-transition hover:tw-border-indigo-300 hover:tw-bg-indigo-50">
+                            <span class="tw-text-xs tw-font-medium tw-text-slate-500">Course overview</span>
+                            <span class="tw-mt-1 tw-text-sm tw-font-semibold tw-text-indigo-700">Back to course</span>
+                        </a>
+
+                        <a t-if="next_lesson"
+                            t-att-href="'/my/learning/lesson/%s' % next_lesson.id"
+                            class="tw-flex tw-flex-col tw-rounded-xl tw-border tw-border-slate-200 tw-bg-white tw-p-4 tw-text-right tw-transition hover:tw-border-indigo-300 hover:tw-bg-indigo-50">
+                            <span class="tw-text-xs tw-font-medium tw-text-slate-500">Next lesson</span>
+                            <span class="tw-mt-1 tw-text-sm tw-font-semibold tw-text-indigo-700"><t t-esc="next_lesson.name"/> →</span>
+                        </a>
+                        <a t-else=""
+                            t-att-href="'/my/learning/course/%s' % course.id"
+                            class="tw-flex tw-flex-col tw-rounded-xl tw-border tw-border-slate-200 tw-bg-white tw-p-4 tw-text-right tw-transition hover:tw-border-indigo-300 hover:tw-bg-indigo-50">
+                            <span class="tw-text-xs tw-font-medium tw-text-slate-500">Course overview</span>
+                            <span class="tw-mt-1 tw-text-sm tw-font-semibold tw-text-indigo-700">Finish course</span>
+                        </a>
+                    </nav>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+    <!-- LEARNER CERTIFICATES -->
+    <template id="portal_certificates" name="My Certificates">
+        <t t-call="portal.portal_layout">
+            <div class="tw-min-h-screen tw-bg-slate-50">
+                <div class="tw-mx-auto tw-max-w-7xl tw-px-4 tw-py-10 sm:tw-px-6 lg:tw-px-8">
+                    <a href="/my/learning"
+                       class="tw-mb-6 tw-inline-flex tw-items-center tw-gap-2 tw-text-sm tw-font-medium tw-text-indigo-600 hover:tw-text-indigo-800">
+                        <span aria-hidden="true">←</span> Back to My Learning
+                    </a>
+                    <div class="tw-mb-8">
+                        <p class="tw-mb-2 tw-text-xs tw-font-bold tw-uppercase tw-tracking-wider tw-text-indigo-600">Staff Development</p>
+                        <h1 class="tw-text-3xl tw-font-bold tw-tracking-tight tw-text-slate-900">My Certificates</h1>
+                        <p class="tw-mt-2 tw-text-slate-500">View and download your issued course certificates.</p>
+                    </div>
+                    <t t-if="certificates">
+                        <div class="tw-grid tw-grid-cols-1 tw-gap-5 md:tw-grid-cols-2">
+                            <t t-foreach="certificates" t-as="certificate">
+                                <article class="tw-rounded-xl tw-border tw-border-slate-200 tw-bg-white tw-p-6">
+                                    <div class="tw-flex tw-items-start tw-justify-between tw-gap-4">
+                                        <div>
+                                            <p class="tw-text-xs tw-font-semibold tw-uppercase tw-tracking-wide tw-text-indigo-600">Certificate</p>
+                                            <h2 class="tw-mt-2 tw-text-lg tw-font-bold tw-text-slate-900"><t t-esc="certificate.course_id.name"/></h2>
+                                            <p class="tw-mt-1 tw-text-sm tw-text-slate-500"><t t-esc="certificate.name"/></p>
+                                        </div>
+                                        <span class="tw-rounded-full tw-bg-emerald-50 tw-px-3 tw-py-1 tw-text-xs tw-font-semibold tw-text-emerald-700">
+                                            <t t-esc="certificate.state"/>
+                                        </span>
+                                    </div>
+                                    <p class="tw-mt-4 tw-text-sm tw-text-slate-600">Issued <t t-esc="certificate.issue_date"/></p>
+                                    <a t-att-href="'/report/pdf/learning_app.report_learning_certificate/%s' % certificate.id"
+                                       target="_blank" rel="noopener noreferrer"
+                                       class="tw-mt-5 tw-inline-flex tw-items-center tw-justify-center tw-rounded-lg tw-bg-indigo-600 tw-px-4 tw-py-2.5 tw-text-sm tw-font-semibold tw-text-white hover:tw-bg-indigo-700">
+                                        Download PDF
+                                    </a>
+                                </article>
+                            </t>
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <div class="tw-rounded-xl tw-border tw-border-slate-200 tw-bg-white tw-p-10 tw-text-center">
+                            <h2 class="tw-text-lg tw-font-semibold tw-text-slate-900">No certificates yet</h2>
+                            <p class="tw-mt-2 tw-text-sm tw-text-slate-500">Certificates will appear here after they are issued.</p>
+                            <a href="/my/learning/courses" class="tw-mt-5 tw-inline-block tw-rounded-lg tw-bg-indigo-600 tw-px-5 tw-py-3 tw-text-sm tw-font-semibold tw-text-white">Browse Courses</a>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- PORTAL NAVIGATION -->
+    <template id="portal_learning_home_link"
+              inherit_id="portal.portal_my_home"
+              name="Learning Portal Navigation">
+
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <div class="col-md-6 col-lg-4">
+                <a href="/my/learning"
+                   class="o_portal_index_card d-flex align-items-center">
+                    <div class="p-3">
+                        <h5>My Learning</h5>
+                        <p class="mb-0">
+                            Access your courses and training.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </xpath>
+
+    </template>
+
+    <!-- ASSESSMENT DETAILS -->
+    <template id="portal_assessment_detail" name="Assessment Details">
+        <t t-call="portal.portal_layout">
+            <div class="tw-min-h-screen tw-bg-slate-50">
+                <div class="tw-mx-auto tw-max-w-4xl tw-px-4 tw-py-10 sm:tw-px-6 lg:tw-px-8">
+                    <a t-att-href="'/my/learning/course/%s' % assessment.course_id.id"
+                       class="tw-inline-flex tw-items-center tw-gap-2 tw-text-sm tw-font-medium tw-text-indigo-600 hover:tw-text-indigo-800">
+                        <span aria-hidden="true">←</span> Back to <t t-esc="assessment.course_id.name"/>
+                    </a>
+
+                    <section class="tw-mt-6 tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-p-6 tw-shadow-sm sm:tw-p-8">
+                        <p class="tw-text-xs tw-font-bold tw-uppercase tw-tracking-wider tw-text-indigo-600">Course Assessment</p>
+                        <h1 class="tw-mt-2 tw-text-3xl tw-font-bold tw-text-slate-900"><t t-esc="assessment.name"/></h1>
+                        <p class="tw-mt-2 tw-text-sm tw-text-slate-500"><t t-esc="assessment.course_id.name"/></p>
+
+                        <div class="tw-mt-7 tw-grid tw-grid-cols-1 tw-gap-4 sm:tw-grid-cols-3">
+                            <div class="tw-rounded-xl tw-bg-slate-50 tw-p-4">
+                                <p class="tw-text-xs tw-font-medium tw-uppercase tw-tracking-wide tw-text-slate-500">Pass mark</p>
+                                <p class="tw-mt-1 tw-text-xl tw-font-bold tw-text-slate-900"><t t-esc="assessment.pass_mark"/>%</p>
+                            </div>
+                            <div class="tw-rounded-xl tw-bg-slate-50 tw-p-4">
+                                <p class="tw-text-xs tw-font-medium tw-uppercase tw-tracking-wide tw-text-slate-500">Attempts used</p>
+                                <p class="tw-mt-1 tw-text-xl tw-font-bold tw-text-slate-900"><t t-esc="attempts_used"/> / <t t-esc="max_attempts"/></p>
+                            </div>
+                            <div class="tw-rounded-xl tw-bg-slate-50 tw-p-4">
+                                <p class="tw-text-xs tw-font-medium tw-uppercase tw-tracking-wide tw-text-slate-500">Questions</p>
+                                <p class="tw-mt-1 tw-text-xl tw-font-bold tw-text-slate-900"><t t-esc="len(assessment.question_ids)"/></p>
+                            </div>
+                        </div>
+
+                        <div class="tw-mt-7 tw-border-t tw-border-slate-100 tw-pt-6">
+                            <a t-if="attempt"
+                               t-att-href="'/my/learning/attempt/%s' % attempt.id"
+                               class="tw-inline-flex tw-w-full tw-items-center tw-justify-center tw-rounded-xl tw-bg-indigo-600 tw-px-5 tw-py-3 tw-text-sm tw-font-semibold tw-text-white tw-transition hover:tw-bg-indigo-700 sm:tw-w-auto">
+                                Continue Assessment
+                            </a>
+
+                            <form t-elif="attempts_used &lt; max_attempts"
+                                  t-att-action="'/my/learning/assessment/%s/start' % assessment.id"
+                                  method="post">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <button type="submit" class="tw-inline-flex tw-w-full tw-items-center tw-justify-center tw-rounded-xl tw-bg-indigo-600 tw-px-5 tw-py-3 tw-text-sm tw-font-semibold tw-text-white tw-transition hover:tw-bg-indigo-700 sm:tw-w-auto">
+                                    Start Assessment
+                                </button>
+                            </form>
+
+                            <div t-else="" class="tw-rounded-xl tw-bg-amber-50 tw-p-4">
+                                <p class="tw-text-sm tw-font-semibold tw-text-amber-800">Attempt limit reached</p>
+                                <p class="tw-mt-1 tw-text-sm tw-text-amber-700">You have used all available attempts for this assessment.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ASSESSMENT ATTEMPT -->
+    <template id="portal_assessment_attempt" name="Assessment Attempt">
+        <t t-call="portal.portal_layout">
+            <div class="tw-min-h-screen tw-bg-slate-50">
+                <div class="tw-mx-auto tw-max-w-4xl tw-px-4 tw-py-10 sm:tw-px-6 lg:tw-px-8">
+                    <a t-att-href="'/my/learning/assessment/%s' % assessment.id"
+                       class="tw-inline-flex tw-items-center tw-gap-2 tw-text-sm tw-font-medium tw-text-indigo-600 hover:tw-text-indigo-800">
+                        <span aria-hidden="true">←</span> Assessment overview
+                    </a>
+                    <div class="tw-mt-6 tw-mb-8">
+                        <p class="tw-text-xs tw-font-bold tw-uppercase tw-tracking-wider tw-text-indigo-600"><t t-esc="assessment.course_id.name"/></p>
+                        <h1 class="tw-mt-2 tw-text-3xl tw-font-bold tw-text-slate-900"><t t-esc="assessment.name"/></h1>
+                        <p class="tw-mt-2 tw-text-sm tw-text-slate-500">Choose one answer for each question. Unanswered questions receive zero marks.</p>
+                    </div>
+
+                    <form t-att-action="'/my/learning/attempt/%s/submit' % attempt.id" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <div class="tw-space-y-5">
+                            <section t-foreach="questions" t-as="question"
+                                     class="tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-p-5 sm:tw-p-7">
+                                <div class="tw-flex tw-items-start tw-justify-between tw-gap-4">
+                                    <h2 class="tw-text-base tw-font-semibold tw-leading-6 tw-text-slate-900"><t t-esc="question.name"/></h2>
+                                    <span class="tw-shrink-0 tw-rounded-full tw-bg-slate-100 tw-px-3 tw-py-1 tw-text-xs tw-font-semibold tw-text-slate-600"><t t-esc="question.marks"/> marks</span>
+                                </div>
+                                <div class="tw-mt-5 tw-space-y-3">
+                                    <label t-foreach="question.option_ids" t-as="option"
+                                           t-att-for="'option_%s_%s' % (question.id, option.id)"
+                                           class="tw-flex tw-cursor-pointer tw-items-start tw-gap-3 tw-rounded-xl tw-border tw-border-slate-200 tw-p-4 tw-transition hover:tw-border-indigo-300 hover:tw-bg-indigo-50">
+                                        <input type="radio"
+                                               class="tw-mt-1 tw-h-4 tw-w-4 tw-shrink-0 tw-accent-indigo-600"
+                                               t-att-id="'option_%s_%s' % (question.id, option.id)"
+                                               t-att-name="'question_%s' % question.id"
+                                               t-att-value="option.id"/>
+                                        <span class="tw-text-sm tw-leading-6 tw-text-slate-700" t-esc="option.name"/>
+                                    </label>
+                                </div>
+                            </section>
+                        </div>
+                        <div class="tw-sticky tw-bottom-0 tw-mt-6 tw-rounded-xl tw-border tw-border-slate-200 tw-bg-white/95 tw-p-4 tw-backdrop-blur">
+                            <button type="submit" class="tw-inline-flex tw-w-full tw-items-center tw-justify-center tw-rounded-xl tw-bg-emerald-600 tw-px-6 tw-py-3 tw-text-sm tw-font-semibold tw-text-white tw-transition hover:tw-bg-emerald-700 sm:tw-w-auto">
+                                Submit Assessment
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ASSESSMENT RESULT -->
+    <template id="portal_assessment_result" name="Assessment Result">
+        <t t-call="portal.portal_layout">
+            <div class="tw-min-h-screen tw-bg-slate-50">
+                <div class="tw-mx-auto tw-max-w-3xl tw-px-4 tw-py-10 sm:tw-px-6 lg:tw-px-8">
+                    <a t-att-href="'/my/learning/course/%s' % attempt.assessment_id.course_id.id"
+                       class="tw-inline-flex tw-items-center tw-gap-2 tw-text-sm tw-font-medium tw-text-indigo-600 hover:tw-text-indigo-800">
+                        <span aria-hidden="true">←</span> Back to course
+                    </a>
+                    <section class="tw-mt-6 tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-p-6 tw-shadow-sm sm:tw-p-10">
+                        <p class="tw-text-xs tw-font-bold tw-uppercase tw-tracking-wider tw-text-indigo-600"><t t-esc="attempt.assessment_id.name"/></p>
+                        <h1 class="tw-mt-2 tw-text-3xl tw-font-bold tw-text-slate-900">Assessment Result</h1>
+                        <p class="tw-mt-2 tw-text-sm tw-text-slate-500">Attempt <t t-esc="attempt.attempt_number"/></p>
+
+                        <t t-if="attempt.state == 'graded'">
+                            <div t-if="attempt.passed" class="tw-mt-7 tw-rounded-xl tw-bg-emerald-50 tw-p-5">
+                                <p class="tw-text-lg tw-font-bold tw-text-emerald-800">Assessment passed</p>
+                                <p class="tw-mt-1 tw-text-sm tw-text-emerald-700">You met the required pass mark of <t t-esc="attempt.assessment_id.pass_mark"/>%.</p>
+                            </div>
+                            <div t-else="" class="tw-mt-7 tw-rounded-xl tw-bg-amber-50 tw-p-5">
+                                <p class="tw-text-lg tw-font-bold tw-text-amber-800">Not passed yet</p>
+                                <p class="tw-mt-1 tw-text-sm tw-text-amber-700">The pass mark is <t t-esc="attempt.assessment_id.pass_mark"/>%.</p>
+                            </div>
+
+                            <div class="tw-mt-6 tw-grid tw-grid-cols-1 tw-gap-4 sm:tw-grid-cols-2">
+                                <div class="tw-rounded-xl tw-bg-slate-50 tw-p-5">
+                                    <p class="tw-text-xs tw-font-medium tw-uppercase tw-tracking-wide tw-text-slate-500">Score</p>
+                                    <p class="tw-mt-1 tw-text-2xl tw-font-bold tw-text-slate-900"><t t-esc="attempt.score"/> / <t t-esc="attempt.total_marks"/></p>
+                                </div>
+                                <div class="tw-rounded-xl tw-bg-slate-50 tw-p-5">
+                                    <p class="tw-text-xs tw-font-medium tw-uppercase tw-tracking-wide tw-text-slate-500">Result</p>
+                                    <p class="tw-mt-1 tw-text-2xl tw-font-bold tw-text-slate-900"><t t-esc="round(attempt.percentage, 2)"/>%</p>
+                                </div>
+                            </div>
+                        </t>
+                        <div t-else="" class="tw-mt-7 tw-rounded-xl tw-bg-indigo-50 tw-p-5">
+                            <p class="tw-text-sm tw-font-semibold tw-text-indigo-800">Your assessment was submitted.</p>
+                            <p class="tw-mt-1 tw-text-sm tw-text-indigo-700">The result will appear here when grading is complete.</p>
+                        </div>
+
+                        <div class="tw-mt-7 tw-flex tw-flex-col tw-gap-3 sm:tw-flex-row">
+                            <a t-att-href="'/my/learning/assessment/%s' % attempt.assessment_id.id"
+                               class="tw-inline-flex tw-items-center tw-justify-center tw-rounded-xl tw-bg-indigo-600 tw-px-5 tw-py-3 tw-text-sm tw-font-semibold tw-text-white tw-transition hover:tw-bg-indigo-700">
+                                Assessment Overview
+                            </a>
+                            <a href="/my/learning"
+                               class="tw-inline-flex tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-slate-300 tw-px-5 tw-py-3 tw-text-sm tw-font-semibold tw-text-slate-700 tw-transition hover:tw-bg-slate-50">
+                                My Learning
+                            </a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

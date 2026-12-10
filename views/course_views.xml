@@ -1,0 +1,42 @@
+<odoo>
+ <record id="view_course_list" model="ir.ui.view">
+  <field name="name">sacco.learning.course.list</field><field name="model">sacco.learning.course</field>
+  <field name="arch" type="xml"><tree>
+   <field name="name"/><field name="code"/><field name="category"/>
+   <field name="responsible_id"/><field name="duration_hours"/>
+   <field name="mandatory"/><field name="state"/>
+  </tree></field>
+ </record>
+ <record id="view_course_form" model="ir.ui.view">
+  <field name="name">sacco.learning.course.form</field><field name="model">sacco.learning.course</field>
+  <field name="arch" type="xml"><form>
+   <header>
+    <button name="action_publish" type="object" string="Publish"
+     attrs="{'invisible': [('state', '!=', 'draft')]}" groups="learning_app.group_learning_officer,learning_app.group_learning_manager"/>
+    <button name="action_reset_to_draft" type="object" string="Reset"
+     attrs="{'invisible': [('state', '!=', 'published')]}" groups="learning_app.group_learning_officer,learning_app.group_learning_manager"/>
+    <field name="state" widget="statusbar"/>
+   </header>
+   <sheet><div class="oe_title"><h1><field name="name"/></h1></div>
+    <group><group><field name="code"/><field name="category"/>
+     <field name="duration_hours"/><field name="mandatory"/>
+     <field name="self_enrolment"/><field name="certification_required"/></group>
+     <group><field name="trainer_id"/><field name="responsible_id"/>
+      <field name="department_id"/><field name="audience_department_ids" widget="many2many_tags"/></group>
+    </group>
+    <notebook>
+     <page string="Overview"><field name="summary"/><field name="objectives"/><field name="description"/>
+      <field name="prerequisite_course_ids" widget="many2many_tags"/></page>
+     <page string="Lessons"><field name="lesson_ids"/></page>
+     <page string="Assignments"><field name="assignment_ids"/></page>
+     <page string="Enrolments"><field name="enrolment_ids"/></page>
+     <page string="Assessments"><field name="assessment_ids"/></page>
+    </notebook>
+   </sheet><chatter/>
+  </form></field>
+ </record>
+ <record id="action_courses" model="ir.actions.act_window">
+  <field name="name">Courses</field><field name="res_model">sacco.learning.course</field>
+  <field name="view_mode">tree,form</field>
+ </record>
+</odoo>

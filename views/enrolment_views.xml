@@ -1,0 +1,117 @@
+<odoo>
+    <record id="view_enrolment_tree" model="ir.ui.view">
+        <field name="name">sacco.learning.enrolment.tree</field>
+        <field name="model">sacco.learning.enrolment</field>
+        <field name="priority" eval="1"/>
+        <field name="arch" type="xml">
+            <tree string="Enrolments" decoration-success="state == 'completed'" decoration-muted="state == 'withdrawn'">
+                <field name="employee_id"/>
+                <field name="user_id" optional="hide"/>
+                <field name="course_id"/>
+                <field name="assignment_id" optional="show"/>
+                <field name="source" optional="hide"/>
+                <field name="enrolment_date"/>
+                <field name="deadline" optional="show"/>
+                <field name="progress_percent" widget="progressbar"/>
+                <field name="state"/>
+                <field name="completed_date" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_enrolment_form" model="ir.ui.view">
+        <field name="name">sacco.learning.enrolment.form</field>
+        <field name="model">sacco.learning.enrolment</field>
+        <field name="arch" type="xml">
+            <form string="Learning Enrolment">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="enrolled,in_progress,completed,withdrawn"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="course_id"/></h1>
+                    </div>
+                    <group>
+                        <group string="Learner">
+                            <field name="employee_id"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="Course Assignment">
+                            <field name="course_id"/>
+                            <field name="assignment_id"/>
+                            <field name="source"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Dates">
+                            <field name="enrolment_date"/>
+                            <field name="deadline"/>
+                            <field name="completed_date"/>
+                        </group>
+                        <group string="Progress">
+                            <field name="progress_percent" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lesson Progress">
+                            <field name="progress_ids" readonly="1">
+                                <tree>
+                                    <field name="lesson_id"/>
+                                    <field name="is_completed"/>
+                                    <field name="completed_at"/>
+                                    <field name="last_viewed_at"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_enrolment_search" model="ir.ui.view">
+        <field name="name">sacco.learning.enrolment.search</field>
+        <field name="model">sacco.learning.enrolment</field>
+        <field name="arch" type="xml">
+            <search string="Search Enrolments">
+                <field name="employee_id"/>
+                <field name="user_id"/>
+                <field name="course_id"/>
+                <field name="assignment_id"/>
+                <filter name="enrolled" string="Enrolled" domain="[('state', '=', 'enrolled')]"/>
+                <filter name="in_progress" string="In Progress" domain="[('state', '=', 'in_progress')]"/>
+                <filter name="completed" string="Completed" domain="[('state', '=', 'completed')]"/>
+                <filter name="withdrawn" string="Withdrawn" domain="[('state', '=', 'withdrawn')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_course" string="Course" context="{'group_by': 'course_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_source" string="Enrolment Source" context="{'group_by': 'source'}"/>
+                    <filter name="group_date" string="Enrolment Date" context="{'group_by': 'enrolment_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_enrolment_graph" model="ir.ui.view">
+        <field name="name">sacco.learning.enrolment.graph</field>
+        <field name="model">sacco.learning.enrolment</field>
+        <field name="arch" type="xml">
+            <graph string="Learning Progress by Course" type="bar">
+                <field name="course_id"/>
+                <field name="progress_percent" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_enrolment_pivot" model="ir.ui.view">
+        <field name="name">sacco.learning.enrolment.pivot</field>
+        <field name="model">sacco.learning.enrolment</field>
+        <field name="arch" type="xml">
+            <pivot string="Enrolment Analysis">
+                <field name="course_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="progress_percent" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+</odoo>

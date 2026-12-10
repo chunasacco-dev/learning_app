@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .tw-prose {
+        max-width: none;
+    }
+
+    .tw-prose h1,
+    .tw-prose h2,
+    .tw-prose h3,
+    .tw-prose h4 {
+        @apply tw-font-semibold tw-text-slate-900;
+    }
+
+    .tw-prose p {
+        @apply tw-leading-7 tw-text-slate-600;
+    }
+
+    .tw-prose a {
+        @apply tw-text-indigo-600 tw-underline;
+    }
+
+    .tw-prose ul {
+        @apply tw-list-disc tw-pl-6;
+    }
+
+    .tw-prose ol {
+        @apply tw-list-decimal tw-pl-6;
+    }
+
+    .tw-prose li {
+        @apply tw-mt-1;
+    }
+}
