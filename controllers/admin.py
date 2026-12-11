@@ -294,12 +294,45 @@ class SaccoLearningAdmin(http.Controller):
         elif section == "attempts":
             domain = ["|", ("user_id.name", "ilike", search_term),
                       ("assessment_id.name", "ilike", search_term)] if search_term else []
+            attempts = env["sacco.learning.attempt"].search(
+                domain, order="id desc", limit=500
+            )
+            graded_attempts = attempts.filtered(
+                lambda attempt: attempt.state == "graded"
+            )
+            attempt_rows = []
+            for attempt in attempts:
+                answer_rows = []
+                for answer in attempt.answer_ids.sorted(
+                    key=lambda item: (item.question_id.sequence, item.id)
+                ):
+                    answer_rows.append({
+                        "answer": answer,
+                        "question": answer.question_id,
+                        "selected_options": answer.selected_option_ids,
+                        "correct_options": answer.question_id.option_ids.filtered(
+                            "is_correct"
+                        ),
+                    })
+                attempt_rows.append({
+                    "attempt": attempt,
+                    "answers": answer_rows,
+                })
             context.update({
-                "records": env["sacco.learning.attempt"].search(
-                    domain, order="id desc", limit=500
-                ),
+                "records": attempts,
+                "attempt_rows": attempt_rows,
+                "submitted_attempt_count": len(attempts.filtered(
+                    lambda attempt: attempt.state == "submitted"
+                )),
+                "passed_attempt_count": len(graded_attempts.filtered("passed")),
+                "failed_attempt_count": len(graded_attempts.filtered(
+                    lambda attempt: not attempt.passed
+                )),
+                "average_attempt_score": round(
+                    sum(graded_attempts.mapped("percentage")) / len(graded_attempts), 1
+                ) if graded_attempts else 0,
                 "page_title": "Attempts & results",
-                "page_intro": "Review learner submissions, scores, and pass results.",
+                "page_intro": "Review each learner response, grade submitted attempts, and track outcomes.",
             })
         elif section == "certificates":
             domain = ["|", ("name", "ilike", search_term),
