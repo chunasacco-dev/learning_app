@@ -335,61 +335,107 @@ class SaccoLearningAdmin(http.Controller):
                 "page_intro": "Review each learner response, grade submitted attempts, and track outcomes.",
             })
         elif section == "certificates":
-            domain = ["|", ("name", "ilike", search_term),
-                      ("user_id.name", "ilike", search_term)] if search_term else []
+            domain = ["|", "|", ("name", "ilike", search_term),
+                      ("user_id.name", "ilike", search_term),
+                      ("course_id.name", "ilike", search_term)] if search_term else []
+            certificate_model = env["sacco.learning.certificate"]
+            eligible_enrolments = env["sacco.learning.enrolment"].search([
+                ("state", "=", "completed"),
+                ("progress_percent", ">=", 100),
+            ], order="id desc", limit=500)
             context.update({
-                "records": env["sacco.learning.certificate"].search(
+                "records": certificate_model.search(
                     domain, order="id desc", limit=500
                 ),
-                "eligible_enrolments": env["sacco.learning.enrolment"].search([
-                    ("state", "=", "completed"),
-                    ("progress_percent", ">=", 100),
-                ], order="id desc", limit=500),
+                "eligible_enrolments": eligible_enrolments,
+                "eligible_enrolment_count": len(eligible_enrolments),
+                "certificate_counts": {
+                    state: certificate_model.search_count(
+                        domain + [("state", "=", state)]
+                    )
+                    for state in ("draft", "issued", "revoked", "expired")
+                },
                 "page_title": "Certificates",
-                "page_intro": "Issue, print, and revoke course completion certificates.",
+                "page_intro": "Track eligibility, issue completion certificates, and manage their lifecycle.",
             })
         elif section == "reports":
             enrolments = env["sacco.learning.enrolment"].search([])
             department_stats = {}
             course_stats = {}
+            today = fields.Date.context_today(env.user)
             for enrolment in enrolments:
                 department = enrolment.employee_id.department_id
                 dep_name = department.display_name if department else "Unassigned"
                 dep_row = department_stats.setdefault(
                     dep_name, {"name": dep_name, "total": 0, "completed": 0,
-                               "progress": 0.0}
+                               "progress": 0.0, "in_progress": 0}
                 )
                 dep_row["total"] += 1
                 dep_row["completed"] += enrolment.state == "completed"
                 dep_row["progress"] += enrolment.progress_percent
+                dep_row["in_progress"] += enrolment.state == "in_progress"
                 course = enrolment.course_id
                 course_row = course_stats.setdefault(
                     course.id, {"name": course.display_name, "total": 0,
-                                "completed": 0, "progress": 0.0}
+                                "completed": 0, "progress": 0.0,
+                                "in_progress": 0}
                 )
                 course_row["total"] += 1
                 course_row["completed"] += enrolment.state == "completed"
                 course_row["progress"] += enrolment.progress_percent
+                course_row["in_progress"] += enrolment.state == "in_progress"
+            completed_enrolments = enrolments.filtered(
+                lambda item: item.state == "completed"
+            )
+            active_enrolments = enrolments.filtered(
+                lambda item: item.state in ("enrolled", "in_progress")
+            )
+            overdue_enrolments = active_enrolments.filtered(
+                lambda item: item.deadline and item.deadline < today
+            )
+            attempts = env["sacco.learning.attempt"].search([])
+            graded_attempts = attempts.filtered(
+                lambda item: item.state == "graded"
+            )
+            passed_attempts = graded_attempts.filtered("passed")
             context.update({
                 "department_stats": [
-                    dict(row, average=round(row["progress"] / row["total"]))
+                    dict(
+                        row,
+                        average=round(row["progress"] / row["total"]),
+                        completion_rate=round(row["completed"] / row["total"] * 100),
+                    )
                     for row in sorted(department_stats.values(),
                                       key=lambda item: item["total"], reverse=True)
                 ],
                 "course_stats": [
-                    dict(row, average=round(row["progress"] / row["total"]))
+                    dict(
+                        row,
+                        average=round(row["progress"] / row["total"]),
+                        completion_rate=round(row["completed"] / row["total"] * 100),
+                    )
                     for row in sorted(course_stats.values(),
                                       key=lambda item: item["total"], reverse=True)
                 ],
                 "enrolment_count": len(enrolments),
-                "completed_count": len(enrolments.filtered(
-                    lambda item: item.state == "completed"
+                "learner_count": len(set(enrolments.mapped("user_id").ids)),
+                "completed_count": len(completed_enrolments),
+                "in_progress_count": len(active_enrolments.filtered(
+                    lambda item: item.state == "in_progress"
                 )),
+                "overdue_enrolment_count": len(overdue_enrolments),
+                "completion_rate": round(
+                    len(completed_enrolments) / len(enrolments) * 100
+                ) if enrolments else 0,
                 "average_progress": round(
                     sum(enrolments.mapped("progress_percent")) / len(enrolments)
                 ) if enrolments else 0,
+                "graded_attempt_count": len(graded_attempts),
+                "assessment_pass_rate": round(
+                    len(passed_attempts) / len(graded_attempts) * 100
+                ) if graded_attempts else 0,
                 "page_title": "Reports & insights",
-                "page_intro": "Compare completion and engagement across your authorized scope.",
+                "page_intro": "Monitor participation, completion, overdue training, and assessment outcomes across the organization.",
             })
         return context
 

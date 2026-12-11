@@ -285,13 +285,12 @@ class SaccoLearningPortal(http.Controller):
             "sacco.learning.attempt"
         ].browse(attempt_id).exists()
 
-        if not attempt or attempt.user_id != request.env.user:
-            if (
-                not attempt
-                or attempt.user_id != request.env.user
-                or attempt.state not in ("submitted", "graded")
-            ):
-                raise NotFound()
+        if (
+            not attempt
+            or attempt.user_id != request.env.user
+            or attempt.state not in ("submitted", "graded")
+        ):
+            raise NotFound()
 
         return request.render(
             "learning_app.portal_assessment_result", {
@@ -322,8 +321,6 @@ class SaccoLearningPortal(http.Controller):
             return request.redirect("/my/learning/course/%s" % course.id)
         progress = self._my_progress(enrolment, lesson)
         progress.write({"last_viewed_at": fields.Datetime.now()})
-        return request.render("learning_app.portal_lesson_viewer",
-                              {"lesson": lesson})
         lessons = lesson.course_id.lesson_ids.filtered("active")
         lesson_ids = lessons.ids
         lesson_number = lesson_ids.index(lesson.id) + 1
@@ -350,7 +347,6 @@ class SaccoLearningPortal(http.Controller):
         if not enrolment:
             return request.redirect("/my/learning/course/%s" % course.id)
         self._my_progress(enrolment, lesson).action_mark_complete()
-        return request.redirect("/my/learning/course/%s" % course.id)
         return request.redirect("/my/learning/lesson/%s" % lesson.id)
 
     @http.route("/my/learning/lesson/<int:lesson_id>/video", type="http",
@@ -359,13 +355,12 @@ class SaccoLearningPortal(http.Controller):
         self._require_learner()
         lesson = self._published_lesson(lesson_id)
         enrolment = self._my_enrolment(lesson.course_id)
-        if not enrolment or lesson.content_type != "video_internal" or not lesson.video_file:
-            if (
-                not enrolment
-                or lesson.content_type != "video_internal"
-                or not lesson.video_file
-            ):
-                raise NotFound()
+        if (
+            not enrolment
+            or lesson.content_type != "video_internal"
+            or not lesson.video_file
+        ):
+            raise NotFound()
         import base64
         content = base64.b64decode(lesson.video_file)
         filename = lesson.video_filename or "lesson-video.mp4"
