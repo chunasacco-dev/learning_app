@@ -32,6 +32,7 @@
     "assets": {
         "web.assets_frontend": [
             "learning_app/static/src/css/portal.css",
+            "learning_app/static/src/js/admin_questions.js",
         ],
     },
 
@@ -54,6 +55,7 @@
         "views/menu.xml",
         "views/portal_templates.xml",
         "views/admin_dashboard.xml",
+        "views/admin_workspace.xml",
         ],
 
     # only loaded in demonstration mode

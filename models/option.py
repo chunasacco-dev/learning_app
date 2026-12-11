@@ -25,15 +25,25 @@ class LearningOption(models.Model):
         default=10
     )
 
+    marks = fields.Float(
+        string="Marks awarded",
+        default=0.0,
+        required=True,
+    )
+
     is_correct = fields.Boolean(
         string="Correct Answer",
         default=False,
-        groups="learning_app.group_learning_officer",
+        groups="learning_app.group_learning_officer,learning_app.group_learning_manager",
     )
 
-    @api.constrains("question_id", "is_correct")
+    @api.constrains("question_id", "is_correct", "marks")
     def _check_single_correct_answer(self):
         for option in self:
+            if option.marks < 0 or option.marks > option.question_id.marks:
+                raise ValidationError(
+                    _("Answer marks must be between zero and the question marks.")
+                )
             if option.is_correct:
                 other_correct = self.search([
                     ("question_id", "=", option.question_id.id),

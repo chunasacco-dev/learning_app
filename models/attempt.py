@@ -1,4 +1,7 @@
 
+import json
+import random
+
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError, AccessError, ValidationError
 
@@ -26,6 +29,7 @@ class LearningAttempt(models.Model):
     attempt_number = fields.Integer(required=True)
     started_at = fields.Datetime(default=fields.Datetime.now)
     submitted_at = fields.Datetime()
+    question_order = fields.Text(readonly=True)
     state = fields.Selection([
         ("in_progress", "In Progress"),
         ("submitted", "Submitted"),
@@ -66,7 +70,7 @@ class LearningAttempt(models.Model):
     def create(self, vals_list):
         if not self.env.user.has_group(
             "learning_app.group_learning_officer"
-        ):
+        ) and not self.env.user.has_group("learning_app.group_learning_manager"):
             for vals in vals_list:
                 enrolment = self.env[
                     "sacco.learning.enrolment"
@@ -118,7 +122,7 @@ class LearningAttempt(models.Model):
     def write(self, vals):
         if not self.env.user.has_group(
             "learning_app.group_learning_officer"
-        ):
+        ) and not self.env.user.has_group("learning_app.group_learning_manager"):
             raise AccessError(
                 _("Learners cannot modify attempt results or status directly.")
             )
@@ -144,11 +148,41 @@ class LearningAttempt(models.Model):
         if not assessment.question_ids:
             raise UserError(_("This assessment has no questions."))
 
-        return self.create({
+        attempt = self.create({
             "assessment_id": assessment.id,
             "enrolment_id": enrolment.id,
             "attempt_number": 1
         })
+        if assessment.randomise_questions:
+            question_ids = assessment.question_ids.ids
+            random.SystemRandom().shuffle(question_ids)
+            attempt.sudo().write({
+                "question_order": json.dumps(question_ids),
+            })
+        return attempt
+
+    def ordered_questions(self):
+        self.ensure_one()
+        questions = self.assessment_id.question_ids
+        try:
+            question_ids = json.loads(self.question_order or "[]")
+        except (TypeError, ValueError):
+            question_ids = []
+
+        questions_by_id = {question.id: question for question in questions}
+        ordered = []
+        ordered_ids = set()
+        for question_id in question_ids:
+            question = questions_by_id.get(question_id)
+            if question and question.id not in ordered_ids:
+                ordered.append(question)
+                ordered_ids.add(question.id)
+
+        ordered.extend(
+            question for question in questions
+            if question.id not in ordered_ids
+        )
+        return ordered
 
 
     def action_submit(self):
@@ -197,11 +231,14 @@ class LearningAttempt(models.Model):
 
                 awarded_marks = 0.0
 
-                if answer and set(answer.selected_option_ids.ids) == set(
-                    correct_options.ids
-                ):
-                    awarded_marks = question.marks
-                    score += awarded_marks
+                if answer and len(answer.selected_option_ids) == 1:
+                    selected_option = answer.selected_option_ids[:1]
+                    if selected_option.question_id == question:
+                        awarded_marks = selected_option.marks
+                        # Existing answer options predate per-option marks.
+                        if selected_option.is_correct and not awarded_marks:
+                            awarded_marks = question.marks
+                        score += awarded_marks
 
                 if answer:
                     answer.sudo().write({
@@ -224,7 +261,7 @@ class LearningAttempt(models.Model):
     def action_grade(self):
         if not self.env.user.has_group(
             "learning_app.group_learning_officer"
-        ):
+        ) and not self.env.user.has_group("learning_app.group_learning_manager"):
             raise AccessError(
                 _("Only Learning Officers can grade assessments.")
             )
