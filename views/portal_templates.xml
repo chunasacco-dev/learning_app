@@ -1083,4 +1083,29 @@
             </div>
         </t>
     </template>
+    <!-- Replace generic Odoo footer snippets with SACCO Learning navigation. -->
+    <template id="learning_website_footer" inherit_id="website.layout" name="SACCO Learning Website Footer">
+        <xpath expr="//footer[@id='bottom']/div[@id='footer']" position="replace">
+            <div id="footer" class="tw-bg-teal-950 tw-text-white">
+                <div class="tw-mx-auto tw-grid tw-max-w-7xl tw-gap-10 tw-px-5 tw-py-12 sm:tw-px-8 md:tw-grid-cols-[1.2fr_0.8fr] lg:tw-py-14">
+                    <div>
+                        <a href="/" class="tw-inline-flex tw-items-center tw-gap-3 tw-font-bold"><span class="tw-flex tw-h-10 tw-w-10 tw-items-center tw-justify-center tw-rounded-xl tw-bg-white/10 tw-text-white">S</span><span>SACCO Learning<span class="tw-mt-0.5 tw-block tw-text-[10px] tw-font-semibold tw-uppercase tw-tracking-widest tw-text-teal-200">Learn · Grow · Lead</span></span></a>
+                        <h2 class="tw-mt-6 tw-max-w-md tw-text-xl tw-font-bold">Learning that moves us forward.</h2>
+                        <p class="tw-mt-2 tw-max-w-lg tw-text-sm tw-leading-6 tw-text-teal-100">Build practical knowledge, strengthen your skills, and keep growing throughout your career.</p>
+                    </div>
+                    <div>
+                        <h2 class="tw-text-xs tw-font-bold tw-uppercase tw-tracking-[0.18em] tw-text-teal-200">Explore</h2>
+                        <nav aria-label="Footer navigation" class="tw-mt-4 tw-grid tw-grid-cols-2 tw-gap-x-5 tw-gap-y-3 tw-text-sm tw-font-medium">
+                            <a href="/" class="tw-text-white hover:tw-text-teal-200">Home</a>
+                            <a href="/my/learning/courses" class="tw-text-white hover:tw-text-teal-200">Course Catalogue</a>
+                            <a href="/my/learning" class="tw-text-white hover:tw-text-teal-200">My Learning</a>
+                            <a href="/my/learning/certificates" class="tw-text-white hover:tw-text-teal-200">My Certificates</a>
+                            <a href="/web/login" class="tw-text-white hover:tw-text-teal-200">Learner Sign In</a>
+                            <a href="/admin/login" class="tw-text-white hover:tw-text-teal-200">Administrator Sign In</a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
 </odoo>
