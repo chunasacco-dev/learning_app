@@ -55,6 +55,9 @@ class SaccoLearningPortal(http.Controller):
         completed_count = len(
             enrolments.filtered(lambda e: e.state == "completed")
         )
+        active_enrolments = enrolments.filtered(
+            lambda e: e.state in ("enrolled", "in_progress")
+        )
 
         average_progress = (
             sum(enrolments.mapped("progress_percent")) / len(enrolments)
@@ -65,7 +68,10 @@ class SaccoLearningPortal(http.Controller):
             "enrolments": enrolments,
             "enrolment_count": len(enrolments),
             "completed_count": completed_count,
+            "active_enrolments": active_enrolments,
+            "active_count": len(active_enrolments),
             "average_progress": average_progress,
+            "learner_name": request.env.user.name,
         })
 
 

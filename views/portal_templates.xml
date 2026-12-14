@@ -1,147 +1,31 @@
 
 <odoo>
 
-    <!-- LEARNING DASHBOARD -->
+    <!-- LEARNER LANDING PAGE -->
     <template id="portal_learning_home" name="My Learning">
         <t t-call="portal.portal_layout">
-            <div class="tw-bg-slate-50 tw-min-h-screen">
-                <div class="tw-max-w-7xl tw-mx-auto tw-px-4 tw-py-8 sm:tw-px-6 lg:tw-px-8">
+            <div class="tw-min-h-screen tw-bg-[#f4f8f8] tw-text-slate-900">
+                <div class="tw-mx-auto tw-max-w-7xl tw-px-4 tw-py-6 sm:tw-px-6 lg:tw-px-8">
+                    <header class="tw-mb-7 tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-4 tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-px-5 tw-py-4 tw-shadow-sm">
+                        <a href="/my/learning" class="tw-flex tw-items-center tw-gap-3 tw-font-bold tw-text-slate-900"><span class="tw-flex tw-h-10 tw-w-10 tw-items-center tw-justify-center tw-rounded-xl tw-bg-teal-700 tw-text-white">L</span><span>SACCO Learning<span class="tw-mt-0.5 tw-block tw-text-[10px] tw-font-medium tw-uppercase tw-tracking-widest tw-text-slate-400">Learner space</span></span></a>
+                        <nav class="tw-flex tw-flex-wrap tw-items-center tw-gap-2"><a href="/my/learning/courses" class="tw-rounded-lg tw-px-3 tw-py-2 tw-text-xs tw-font-semibold tw-text-slate-600 hover:tw-bg-slate-100">Course catalogue</a><a href="/my/learning/certificates" class="tw-rounded-lg tw-px-3 tw-py-2 tw-text-xs tw-font-semibold tw-text-slate-600 hover:tw-bg-slate-100">My certificates</a><a href="/my/learning/courses" class="tw-rounded-lg tw-bg-teal-700 tw-px-4 tw-py-2.5 tw-text-xs tw-font-bold tw-text-white hover:tw-bg-teal-800">Explore learning →</a></nav>
+                    </header>
 
-                    <!-- Header -->
-                    <div class="tw-flex tw-flex-col sm:tw-flex-row tw-justify-between tw-items-start sm:tw-items-center tw-gap-4 tw-mb-8">
-                        <div>
-                            <p class="tw-text-sm tw-font-semibold tw-text-indigo-600 tw-mb-2">
-                                STAFF DEVELOPMENT
-                            </p>
-                            <h1 class="tw-text-3xl tw-font-bold tw-text-slate-900">
-                                My Learning
-                            </h1>
-                            <p class="tw-text-slate-500 tw-mt-2">
-                                Track your training and professional development.
-                            </p>
+                    <section class="tw-relative tw-overflow-hidden tw-rounded-[28px] tw-bg-gradient-to-br tw-from-teal-950 tw-via-teal-800 tw-to-cyan-700 tw-p-7 tw-text-white tw-shadow-xl sm:tw-p-10">
+                        <div class="tw-absolute -tw-right-16 -tw-top-24 tw-h-72 tw-w-72 tw-rounded-full tw-bg-cyan-200/10"></div><div class="tw-absolute tw-bottom-[-110px] tw-right-1/3 tw-h-56 tw-w-56 tw-rounded-full tw-border-[28px] tw-border-white/10"></div>
+                        <div class="tw-relative tw-grid tw-items-center tw-gap-8 lg:tw-grid-cols-[1fr_auto]">
+                            <div><div class="tw-mb-4 tw-inline-flex tw-items-center tw-gap-2 tw-rounded-full tw-border tw-border-white/20 tw-bg-white/10 tw-px-3 tw-py-1.5 tw-text-[10px] tw-font-bold tw-uppercase tw-tracking-[0.18em] tw-text-teal-100">Your learning space</div><h1 class="tw-max-w-2xl tw-text-3xl tw-font-bold tw-leading-tight sm:tw-text-4xl">Welcome back, <t t-esc="learner_name"/>.</h1><p class="tw-mt-3 tw-max-w-xl tw-text-sm tw-leading-6 tw-text-teal-50">Build your skills one lesson at a time. Pick up where you left off or discover something new.</p><div class="tw-mt-7 tw-flex tw-flex-wrap tw-gap-3"><a t-if="active_enrolments" t-att-href="'/my/learning/course/%s' % active_enrolments[0].course_id.id" class="tw-rounded-xl tw-bg-white tw-px-5 tw-py-3 tw-text-sm tw-font-bold tw-text-teal-900 tw-shadow-lg hover:tw-bg-teal-50">Continue learning <span class="tw-ml-2">→</span></a><a t-else="" href="/my/learning/courses" class="tw-rounded-xl tw-bg-white tw-px-5 tw-py-3 tw-text-sm tw-font-bold tw-text-teal-900 tw-shadow-lg hover:tw-bg-teal-50">Browse courses <span class="tw-ml-2">→</span></a><a href="/my/learning/certificates" class="tw-rounded-xl tw-border tw-border-white/30 tw-bg-white/10 tw-px-5 tw-py-3 tw-text-sm tw-font-semibold tw-text-white hover:tw-bg-white/20">View certificates</a></div></div>
+                            <div class="tw-grid tw-grid-cols-2 tw-gap-3 lg:tw-w-64"><div class="tw-rounded-2xl tw-border tw-border-white/15 tw-bg-white/10 tw-p-5 tw-backdrop-blur"><div class="tw-text-3xl tw-font-bold"><t t-esc="active_count"/></div><div class="tw-mt-1 tw-text-xs tw-text-teal-100">Active courses</div></div><div class="tw-rounded-2xl tw-border tw-border-white/15 tw-bg-white/10 tw-p-5 tw-backdrop-blur"><div class="tw-text-3xl tw-font-bold"><t t-esc="completed_count"/></div><div class="tw-mt-1 tw-text-xs tw-text-teal-100">Completed</div></div><div class="tw-col-span-2 tw-rounded-2xl tw-border tw-border-white/15 tw-bg-white/10 tw-p-5 tw-backdrop-blur"><div class="tw-flex tw-items-center justify-between tw-text-xs"><span class="tw-text-teal-100">Overall progress</span><span class="tw-font-bold tw-text-white"><t t-esc="round(average_progress)"/>%</span></div><div class="tw-mt-3 tw-h-2 tw-overflow-hidden tw-rounded-full tw-bg-white/20"><div class="tw-h-full tw-rounded-full tw-bg-cyan-200" t-att-style="'width: ' + str(min(round(average_progress), 100)) + '%'"/></div></div></div>
                         </div>
+                    </section>
 
-                        <div class="tw-flex tw-flex-wrap tw-gap-3">
-                        <a href="/my/learning/certificates"
-                           class="tw-inline-flex tw-items-center tw-justify-center tw-rounded-lg tw-border tw-border-slate-300 tw-bg-white tw-px-5 tw-py-3 tw-text-sm tw-font-semibold tw-text-slate-700 hover:tw-bg-slate-50">
-                            My Certificates
-                        </a>
-                        <a href="/my/learning/courses"
-                           class="tw-inline-flex tw-items-center tw-justify-center tw-rounded-lg tw-bg-indigo-600 tw-px-5 tw-py-3 tw-text-sm tw-font-semibold tw-text-white hover:tw-bg-indigo-700 tw-transition">
-                            Browse Courses
-                        </a>
-                        </div>
-                    </div>
+                    <section class="tw-mt-9">
+                        <div class="tw-mb-5 tw-flex tw-flex-wrap tw-items-end tw-justify-between tw-gap-3"><div><p class="tw-text-[10px] tw-font-bold tw-uppercase tw-tracking-[0.18em] tw-text-teal-700">Your development</p><h2 class="tw-mt-1 tw-text-2xl tw-font-bold tw-text-slate-900">Pick up your learning</h2><p class="tw-mt-1 tw-text-sm tw-text-slate-500">Your active courses and the progress you have made.</p></div><a href="/my/learning/courses" class="tw-text-xs tw-font-bold tw-text-teal-700 hover:tw-text-teal-900">Browse all courses →</a></div>
+                        <t t-if="active_enrolments"><div class="tw-grid tw-gap-5 md:tw-grid-cols-2 xl:tw-grid-cols-3"><article t-foreach="active_enrolments" t-as="enrolment" class="tw-flex tw-min-h-64 tw-flex-col tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-p-6 tw-shadow-sm tw-transition hover:-tw-translate-y-1 hover:tw-shadow-lg"><div class="tw-flex tw-items-center tw-justify-between tw-gap-3"><span class="tw-rounded-full tw-bg-teal-50 tw-px-3 tw-py-1 tw-text-[10px] tw-font-bold tw-uppercase tw-tracking-wider tw-text-teal-800"><t t-esc="enrolment.course_id.category"/></span><span class="tw-text-[10px] tw-font-semibold tw-text-slate-400"><t t-esc="len(enrolment.course_id.lesson_ids)"/> lessons</span></div><h3 class="tw-mt-5 tw-text-lg tw-font-bold tw-leading-snug tw-text-slate-900"><t t-esc="enrolment.course_id.name"/></h3><p class="tw-mt-2 tw-line-clamp-2 tw-text-sm tw-leading-6 tw-text-slate-500"><t t-esc="enrolment.course_id.summary or 'Continue your learning journey.'"/></p><div class="tw-mt-auto tw-pt-6"><div class="tw-mb-2 tw-flex tw-justify-between tw-text-xs"><span class="tw-text-slate-500">Course progress</span><span class="tw-font-bold tw-text-slate-800"><t t-esc="round(enrolment.progress_percent or 0)"/>%</span></div><div class="tw-h-2 tw-overflow-hidden tw-rounded-full tw-bg-slate-100"><div class="tw-h-full tw-rounded-full tw-bg-gradient-to-r tw-from-teal-600 tw-to-cyan-500" t-att-style="'width: ' + str(min(round(enrolment.progress_percent or 0), 100)) + '%'"/></div><a t-att-href="'/my/learning/course/%s' % enrolment.course_id.id" class="tw-mt-5 tw-inline-flex tw-w-full tw-items-center tw-justify-center tw-rounded-xl tw-bg-teal-700 tw-px-4 tw-py-3 tw-text-xs tw-font-bold tw-text-white hover:tw-bg-teal-800">Open course →</a></div></article></div></t>
+                        <t t-else=""><div class="tw-rounded-2xl tw-border tw-border-dashed tw-border-teal-200 tw-bg-white tw-px-6 tw-py-12 tw-text-center"><span class="tw-mx-auto tw-flex tw-h-14 tw-w-14 tw-items-center tw-justify-center tw-rounded-2xl tw-bg-teal-50 tw-text-2xl tw-text-teal-700">✦</span><h3 class="tw-mt-4 tw-text-lg tw-font-bold tw-text-slate-900">Your next chapter starts here</h3><p class="tw-mx-auto tw-mt-2 tw-max-w-md tw-text-sm tw-leading-6 tw-text-slate-500">Explore the course catalogue and find learning that supports your role and goals.</p><a href="/my/learning/courses" class="tw-mt-5 tw-inline-flex tw-rounded-xl tw-bg-teal-700 tw-px-5 tw-py-3 tw-text-sm tw-font-bold tw-text-white hover:tw-bg-teal-800">Explore courses →</a></div></t>
+                    </section>
 
-                    <!-- Summary -->
-                    <div class="tw-grid tw-grid-cols-1 sm:tw-grid-cols-3 tw-gap-5 tw-mb-10">
-
-                        <div class="tw-bg-white tw-rounded-xl tw-border tw-border-slate-200 tw-p-6">
-                            <p class="tw-text-sm tw-text-slate-500">
-                                Total Enrolments
-                            </p>
-                            <p class="tw-text-3xl tw-font-bold tw-text-slate-900 tw-mt-2"
-                               t-esc="enrolment_count"/>
-                        </div>
-
-                        <div class="tw-bg-white tw-rounded-xl tw-border tw-border-slate-200 tw-p-6">
-                            <p class="tw-text-sm tw-text-slate-500">
-                                Completed Courses
-                            </p>
-                            <p class="tw-text-3xl tw-font-bold tw-text-emerald-600 tw-mt-2"
-                               t-esc="completed_count"/>
-                        </div>
-
-                        <div class="tw-bg-white tw-rounded-xl tw-border tw-border-slate-200 tw-p-6">
-                            <p class="tw-text-sm tw-text-slate-500">
-                                Average Progress
-                            </p>
-                            <p class="tw-text-3xl tw-font-bold tw-text-indigo-600 tw-mt-2">
-                                <t t-esc="round(average_progress)"/>%
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Courses -->
-                    <div class="tw-mb-5">
-                        <h2 class="tw-text-xl tw-font-bold tw-text-slate-900">
-                            Your Courses
-                        </h2>
-                        <p class="tw-text-sm tw-text-slate-500 tw-mt-1">
-                            Continue where you left off.
-                        </p>
-                    </div>
-
-                    <t t-if="enrolments">
-                        <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 xl:tw-grid-cols-3 tw-gap-6">
-
-                            <t t-foreach="enrolments" t-as="e">
-                                <div class="tw-bg-white tw-rounded-xl tw-border tw-border-slate-200 tw-p-6 tw-flex tw-flex-col">
-
-                                    <div class="tw-flex tw-justify-between tw-items-start tw-gap-3">
-                                        <span class="tw-text-xs tw-font-semibold tw-uppercase tw-tracking-wide tw-text-indigo-600">
-                                            <t t-esc="e.course_id.category"/>
-                                        </span>
-
-                                        <span t-if="e.state == 'completed'"
-                                              class="tw-text-xs tw-font-semibold tw-rounded-full tw-px-3 tw-py-1 tw-bg-emerald-50 tw-text-emerald-700">
-                                            Completed
-                                        </span>
-                                        <span t-else=""
-                                              class="tw-text-xs tw-font-semibold tw-rounded-full tw-px-3 tw-py-1 tw-bg-indigo-50 tw-text-indigo-700">
-                                            In Progress
-                                        </span>
-                                    </div>
-
-                                    <h3 class="tw-text-lg tw-font-bold tw-text-slate-900 tw-mt-4">
-                                        <t t-esc="e.course_id.name"/>
-                                    </h3>
-
-                                    <p class="tw-text-sm tw-text-slate-500 tw-mt-2 tw-mb-6">
-                                        <t t-esc="e.course_id.summary or 'Continue your learning journey.'"/>
-                                    </p>
-
-                                    <div class="tw-mt-auto">
-                                        <div class="tw-flex tw-justify-between tw-text-sm tw-mb-2">
-                                            <span class="tw-text-slate-500">
-                                                Progress
-                                            </span>
-                                            <span class="tw-font-semibold tw-text-slate-900">
-                                                <t t-esc="round(e.progress_percent or 0)"/>%
-                                            </span>
-                                        </div>
-
-                                        <div class="tw-w-full tw-h-2 tw-rounded-full tw-bg-slate-100">
-                                            <div class="tw-h-2 tw-rounded-full tw-bg-indigo-600"
-                                                 t-att-style="'width: ' + str(e.progress_percent or 0) + '%'"/>
-                                        </div>
-
-                                        <a t-att-href="'/my/learning/course/%s' % e.course_id.id"
-                                           class="tw-inline-flex tw-items-center tw-justify-center tw-w-full tw-mt-6 tw-rounded-lg tw-border tw-border-slate-300 tw-px-4 tw-py-2.5 tw-text-sm tw-font-semibold tw-text-slate-700 hover:tw-bg-slate-50">
-                                            Continue Learning
-                                        </a>
-                                    </div>
-                                </div>
-                            </t>
-                        </div>
-                    </t>
-
-                    <!-- Empty State -->
-                    <t t-else="">
-                        <div class="tw-bg-white tw-rounded-xl tw-border tw-border-slate-200 tw-p-10 tw-text-center">
-                            <h3 class="tw-text-lg tw-font-semibold tw-text-slate-900">
-                                No courses yet
-                            </h3>
-                            <p class="tw-text-sm tw-text-slate-500 tw-mt-2">
-                                Browse the course catalogue to find available training.
-                            </p>
-                            <a href="/my/learning/courses"
-                               class="tw-inline-block tw-mt-5 tw-rounded-lg tw-bg-indigo-600 tw-px-5 tw-py-3 tw-text-sm tw-font-semibold tw-text-white">
-                                Explore Courses
-                            </a>
-                        </div>
-                    </t>
-
+                    <section class="tw-mt-8 tw-grid tw-gap-4 md:tw-grid-cols-3"><a href="/my/learning/courses" class="tw-flex tw-items-center tw-gap-4 tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-p-5 hover:tw-border-teal-300"><span class="tw-flex tw-h-11 tw-w-11 tw-items-center tw-justify-center tw-rounded-xl tw-bg-teal-50 tw-text-lg tw-text-teal-700">▦</span><span><span class="tw-block tw-text-sm tw-font-bold">Course catalogue</span><span class="tw-mt-1 tw-block tw-text-xs tw-text-slate-500">Find your next course</span></span><span class="tw-ml-auto tw-text-slate-400">→</span></a><a href="/my/learning/certificates" class="tw-flex tw-items-center tw-gap-4 tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-p-5 hover:tw-border-amber-300"><span class="tw-flex tw-h-11 tw-w-11 tw-items-center tw-justify-center tw-rounded-xl tw-bg-amber-50 tw-text-lg tw-text-amber-700">✧</span><span><span class="tw-block tw-text-sm tw-font-bold">My certificates</span><span class="tw-mt-1 tw-block tw-text-xs tw-text-slate-500">See achievements earned</span></span><span class="tw-ml-auto tw-text-slate-400">→</span></a><div class="tw-flex tw-items-center tw-gap-4 tw-rounded-2xl tw-border tw-border-slate-200 tw-bg-white tw-p-5"><span class="tw-flex tw-h-11 tw-w-11 tw-items-center tw-justify-center tw-rounded-xl tw-bg-indigo-50 tw-text-lg tw-text-indigo-700">◔</span><span><span class="tw-block tw-text-sm tw-font-bold">Learning snapshot</span><span class="tw-mt-1 tw-block tw-text-xs tw-text-slate-500"><t t-esc="enrolment_count"/> enrolments · <t t-esc="completed_count"/> completed</span></span></div></section>
                 </div>
             </div>
         </t>
