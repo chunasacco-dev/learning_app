@@ -7,6 +7,48 @@ from odoo.http import request
 
 class SaccoLearningPortal(http.Controller):
 
+    @http.route("/", type="http", auth="public", website=True)
+    def learning_public_home(self, **kw):
+        user = request.env.user
+        if user.has_group("learning_app.group_learning_officer") or user.has_group(
+            "learning_app.group_learning_manager"
+        ):
+            return request.redirect("/learning/admin")
+        if user.has_group("learning_app.group_learning_user"):
+            return request.redirect("/my/learning")
+        featured_courses = request.env[
+            "sacco.learning.course"
+        ].sudo().search([
+            ("state", "=", "published"),
+            ("active", "=", True),
+        ], order="write_date desc, id desc", limit=3)
+        return request.render("learning_app.portal_public_home", {
+            "featured_courses": featured_courses,
+            "is_authenticated": bool(request.session.uid),
+        })
+
+    @http.route("/admin/login", type="http", auth="public", website=True)
+    def learning_admin_login(self, **kw):
+        user = request.env.user
+        has_admin_role = (
+            user.has_group("learning_app.group_learning_officer")
+            or user.has_group("learning_app.group_learning_manager")
+        )
+        if has_admin_role:
+            return request.redirect("/learning/admin")
+        return request.render("learning_app.portal_admin_login", {
+            "is_authenticated": bool(request.session.uid),
+        })
+
+    @http.route("/admin/login/check", type="http", auth="user", website=True)
+    def learning_admin_login_check(self, **kw):
+        user = request.env.user
+        if user.has_group("learning_app.group_learning_officer") or user.has_group(
+            "learning_app.group_learning_manager"
+        ):
+            return request.redirect("/learning/admin")
+        return request.redirect("/admin/login?denied=1")
+
     def _require_learner(self):
         if not request.env.user.has_group("learning_app.group_learning_user"):
             raise AccessError("You do not have access to the learning portal.")
