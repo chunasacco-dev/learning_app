@@ -1,9 +1,11 @@
 import base64
+from urllib.parse import urlsplit
 
 from odoo import http, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.http import request
 from werkzeug.exceptions import NotFound
+from werkzeug.utils import secure_filename
 
 
 class SaccoLearningAdmin(http.Controller):
@@ -656,14 +658,23 @@ class SaccoLearningAdmin(http.Controller):
             model.create(vals)
 
     def _lesson_values(self, form, course_id):
+        url_fields = ("video_url", "link_url", "resource_url")
+        urls = {}
+        for field_name in url_fields:
+            value = (form.get(field_name) or "").strip()
+            if value:
+                parsed = urlsplit(value)
+                if parsed.scheme.lower() not in ("http", "https") or not parsed.netloc:
+                    raise ValidationError("Lesson links must use a valid http or https URL.")
+                urls[field_name] = value
+            else:
+                urls[field_name] = False
         return {
             "course_id": course_id,
             "name": (form.get("lesson_name") or "").strip(),
             "content_type": form.get("content_type") or "text",
             "content_html": form.get("content_html") or False,
-            "video_url": form.get("video_url") or False,
-            "link_url": form.get("link_url") or False,
-            "resource_url": form.get("resource_url") or False,
+            **urls,
             "duration_minutes": self._form_float(form, "duration_minutes", 10),
             "sequence": self._form_int(form, "sequence", 10),
             "mandatory": self._form_bool(form, "lesson_mandatory"),
@@ -676,13 +687,25 @@ class SaccoLearningAdmin(http.Controller):
         if form.get("remove_video"):
             vals.update({"video_file": False, "video_filename": False})
         elif video and video.filename:
-            vals["video_file"] = base64.b64encode(video.read())
-            vals["video_filename"] = video.filename
+            filename = secure_filename(video.filename)
+            content = video.stream.read(100 * 1024 * 1024 + 1)
+            if len(content) > 100 * 1024 * 1024:
+                raise ValidationError("Video uploads must be 100 MB or smaller.")
+            if not filename:
+                raise ValidationError("The uploaded video filename is invalid.")
+            vals["video_file"] = base64.b64encode(content)
+            vals["video_filename"] = filename
         if form.get("remove_resource"):
             vals.update({"resource_file": False, "resource_filename": False})
         elif resource and resource.filename:
-            vals["resource_file"] = base64.b64encode(resource.read())
-            vals["resource_filename"] = resource.filename
+            filename = secure_filename(resource.filename)
+            content = resource.stream.read(25 * 1024 * 1024 + 1)
+            if len(content) > 25 * 1024 * 1024:
+                raise ValidationError("Learning resources must be 25 MB or smaller.")
+            if not filename:
+                raise ValidationError("The uploaded resource filename is invalid.")
+            vals["resource_file"] = base64.b64encode(content)
+            vals["resource_filename"] = filename
 
     def _save_assignment(self, form, record_id, operation):
         model = request.env["sacco.learning.assignment"]
